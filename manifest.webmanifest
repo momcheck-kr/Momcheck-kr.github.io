@@ -1,0 +1,23 @@
+{
+  "name": "맘체크 - 임신·출산 체크리스트",
+  "short_name": "맘체크",
+  "description": "임신 주차별 지원금, 식단, 영양제, 태아보험, 산전검사, 출산준비 한눈에 체크",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF7F5",
+  "theme_color": "#FAF7F5",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
