@@ -330,6 +330,54 @@
       border: 1px solid rgba(216, 91, 110, 0.22);
     }
     .quick-shop-link:active { transform: scale(0.97); }
+    .top4-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px 15px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(25, 31, 40, 0.03);
+    }
+    .top4-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 3px;
+    }
+    .top4-sub {
+      font-size: 12px;
+      color: var(--sub);
+      margin: 0 0 11px;
+    }
+    .top4-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+    .top4-chip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(216, 91, 110, 0.22);
+      text-decoration: none;
+    }
+    .top4-chip:active { transform: scale(0.98); }
+    .top4-chip-k {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--sub);
+    }
+    .top4-chip-v {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .progress-row {
       display: flex;
       justify-content: space-between;
@@ -1710,33 +1758,62 @@
       const pickLink = document.getElementById("heroPickLink");
       if (pickBtn && pickLink) {
         let pickKey = "n_1";
-        let pickTitle = "국민템 추천 · 솔가 엽산 400 ↗";
+        let pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
         let tabKey = "nutrients";
-        if (weeks < 13) {
-          pickKey = "n_1";
-          pickTitle = "국민템 추천 · 솔가 엽산 400 ↗";
-          tabKey = "nutrients";
-        } else if (weeks < 20) {
-          pickKey = "n_4";
-          pickTitle = "국민템 추천 · 솔가 철분 25 ↗";
-          tabKey = "nutrients";
-        } else if (weeks < 28) {
-          pickKey = "pr_g1";
-          pickTitle = "국민템 추천 · 브라이텍스 듀얼픽스 ↗";
+
+        if (currentTab === "prep") {
           tabKey = "prep";
-        } else if (weeks < 34) {
-          pickKey = "pr_f2";
-          pickTitle = "국민템 추천 · 유팡 플러스 LED ↗";
-          tabKey = "prep";
+          if (weeks < 28) {
+            pickKey = "pr_g1";
+            pickTitle = "선배맘 1위 · 브라이텍스 카시트 가격 보기 ↗";
+          } else if (weeks < 34) {
+            pickKey = "pr_f2";
+            pickTitle = "선배맘 1위 · 유팡 플러스 LED 가격 보기 ↗";
+          } else {
+            pickKey = "pr_f4";
+            pickTitle = "퇴원 필수 · 하기스 네이처메이드 1단계 ↗";
+          }
+        } else if (currentTab === "nutrients") {
+          tabKey = "nutrients";
+          if (weeks < 13) {
+            pickKey = "n_1";
+            pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
+          } else {
+            pickKey = "n_4";
+            pickTitle = "중기 필수 · 솔가 철분 25 오늘 최저가 ↗";
+          }
         } else {
-          pickKey = "pr_f4";
-          pickTitle = "국민템 추천 · 하기스 네이처메이드 1단계 ↗";
-          tabKey = "prep";
+          if (weeks < 13) {
+            pickKey = "n_1";
+            pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
+            tabKey = "nutrients";
+          } else if (weeks < 20) {
+            pickKey = "n_4";
+            pickTitle = "중기 필수 · 솔가 철분 25 오늘 최저가 ↗";
+            tabKey = "nutrients";
+          } else if (weeks < 28) {
+            pickKey = "pr_g1";
+            pickTitle = "선배맘 1위 · 브라이텍스 카시트 가격 보기 ↗";
+            tabKey = "prep";
+          } else if (weeks < 34) {
+            pickKey = "pr_f2";
+            pickTitle = "선배맘 1위 · 유팡 플러스 LED 가격 보기 ↗";
+            tabKey = "prep";
+          } else {
+            pickKey = "pr_f4";
+            pickTitle = "퇴원 필수 · 하기스 네이처메이드 1단계 ↗";
+            tabKey = "prep";
+          }
         }
         pickLink.textContent = pickTitle;
         pickLink.href = PRODUCT_LINKS[pickKey].url;
-        pickBtn.textContent = tabKey === "nutrients" ? "영양제 목록 →" : "출산준비 목록 →";
-        pickBtn.dataset.targetTab = tabKey;
+        if (currentTab === tabKey) {
+          pickBtn.style.display = "none";
+        } else {
+          pickBtn.style.display = "inline-flex";
+          pickBtn.textContent = tabKey === "nutrients" ? "영양제 목록 →" : "출산준비 목록 →";
+          pickBtn.dataset.targetTab = tabKey;
+        }
       }
     }
 
@@ -1933,6 +2010,30 @@
       container.appendChild(intro);
     }
 
+    function renderTop4Card(container, tabKey) {
+      const card = document.createElement("section");
+      card.className = "top4-card";
+      const items = tabKey === "prep" ? [
+        { k: "카시트 1위", v: "브라이텍스 듀얼픽스 ↗", id: "pr_g1" },
+        { k: "소독기 1위", v: "유팡 플러스 LED ↗", id: "pr_f2" },
+        { k: "유모차 인기", v: "부가부 버터플라이 ↗", id: "pr_g2" },
+        { k: "신생아 기저귀", v: "하기스 네이처메이드 ↗", id: "pr_f4" }
+      ] : [
+        { k: "초기 필수 1위", v: "솔가 엽산 400 ↗", id: "n_1" },
+        { k: "입덧에도 편한", v: "써니디드롭스 1000IU ↗", id: "n_2" },
+        { k: "임산부 유산균", v: "유한양행 엘레나 ↗", id: "n_3" },
+        { k: "중기 필수 철분", v: "솔가 철분 25 ↗", id: "n_4" }
+      ];
+      card.innerHTML = `
+        <h2 class="top4-title">★ 선배맘이 제일 많이 찾는 TOP 4</h2>
+        <p class="top4-sub">누르면 오늘 쿠팡 최저가를 바로 확인할 수 있어요</p>
+        <div class="top4-grid">
+          ${items.map(x => `<a class="top4-chip" href="${PRODUCT_LINKS[x.id].url}" target="_blank" rel="noopener"><span class="top4-chip-k">${x.k}</span><span class="top4-chip-v">${x.v}</span></a>`).join("")}
+        </div>
+      `;
+      container.appendChild(card);
+    }
+
     function render() {
       updateHero();
       updateProgress();
@@ -1952,6 +2053,8 @@
         renderSilsonCompareCard(container);
       } else if (key === "ins_jonghap") {
         renderJonghapIntroCard(container);
+      } else if (key === "nutrients" || key === "prep") {
+        renderTop4Card(container, key);
       }
 
       const sections = [...DATA[key]];
