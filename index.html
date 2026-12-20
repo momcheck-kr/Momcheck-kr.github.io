@@ -10,8 +10,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="맘체크" />
   <meta name="theme-color" content="#FAF7F5" />
+  <meta name="color-scheme" content="light" />
   <style>
     :root {
+      color-scheme: light;
       --ground: #FAF7F5;
       --card: #FFFFFF;
       --fill: #F5EFEF;
@@ -26,24 +28,6 @@
       --amber: #D97706;
       --red: #DC2626;
       --border: #EFE6E6;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --ground: #131112;
-        --card: #1E1A1B;
-        --fill: #2A2325;
-        --text: #F5F2F3;
-        --quiet: #ABA2A5;
-        --faint: #756B6E;
-        --key: #E87B8C;
-        --on-key: #1A1214;
-        --accent: #E87B8C;
-        --accent-soft: rgba(232, 123, 140, 0.16);
-        --green: #4ADE80;
-        --amber: #FBBF24;
-        --red: #F87171;
-        --border: #332B2D;
-      }
     }
     * { box-sizing: border-box; }
     body {
@@ -108,11 +92,6 @@
     .hero-pwa-pill:hover {
       color: var(--key);
       border-color: rgba(216, 91, 110, 0.35);
-    }
-    @media (prefers-color-scheme: dark) {
-      .hero {
-        background: linear-gradient(180deg, #261E20 0%, var(--card) 100%);
-      }
     }
     .hero-header {
       display: flex;
