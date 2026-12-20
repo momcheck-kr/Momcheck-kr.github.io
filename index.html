@@ -880,9 +880,9 @@
         <button class="due-btn" id="toggleDueBtn" type="button">
           <span class="due-btn-left">
             <svg class="glyph" aria-hidden="true"><use href="#glyph-pencil"></use></svg>
-            <span id="dueDateText">출산예정일 · 이름/태명</span>
+            <span id="dueDateText">출산예정일 2027-07-01</span>
           </span>
-          <span class="due-btn-cta">내 주차 맞추기 ›</span>
+          <span class="due-btn-cta">예정일 · 이름 수정 ›</span>
         </button>
       </div>
 
@@ -1780,7 +1780,7 @@
       const mom = getMomName();
       const baby = getBabyName();
       document.getElementById("familyTitle").textContent = `${mom} 님과 ${baby}`;
-      document.getElementById("dueDateText").textContent = `출산예정일 ${dueStr} · 이름/태명`;
+      document.getElementById("dueDateText").textContent = `출산예정일 ${dueStr}`;
       document.getElementById("momInput").value = mom;
       document.getElementById("babyInput").value = baby;
       document.getElementById("dueInput").value = dueStr;
@@ -1841,74 +1841,82 @@
           textEl.textContent = "35~37주 GBS 검사(급여)와 막달·태동검사(NST)로 분만을 준비하는 시기예요.";
         }
       } else if (currentTab === "nutrients") {
-        labelEl.textContent = "지금 시기 필수 영양 성분";
-        if (weeks < 13) {
-          textEl.textContent = "엽산(400~800mcg)과 비타민D(600~2,000IU)를 꾸준히 챙기고 유산균을 곁들여 주세요.";
+        labelEl.textContent = "지금 시기 필수 영양";
+        if (weeks < 12) {
+          textEl.textContent = "12주 전까지 엽산 필수 · 비타민D도 함께 챙기세요.";
+        } else if (weeks < 16) {
+          textEl.textContent = "비타민D·유산균을 이어가며 16주 철분 준비해요.";
         } else if (weeks < 20) {
-          textEl.textContent = "16주부터 철분(27~30mg) 필수! 공복에 비타민C와 먹고 칼슘·커피와는 2시간 띄우세요.";
+          textEl.textContent = "16주부터 철분 필수 · 공복+비타민C, 커피 2시간 띄우기.";
         } else {
-          textEl.textContent = "철분(27~30mg) + 칼슘(1,000mg) + 오메가3(DHA 200~300mg+)를 균형 있게 챙기세요.";
+          textEl.textContent = "철분·칼슘·오메가3 균형 있게 챙길 시기예요.";
         }
       } else if (currentTab === "diet") {
         labelEl.textContent = "지금 시기 식단 포인트";
         if (weeks < 13) {
-          textEl.textContent = "입덧 완화를 위해 소량씩 자주 먹고, 엽산 채소 위주로 챙기되 날고기·술·과한 카페인은 피하세요.";
+          textEl.textContent = "소량씩 자주 먹고 날고기·술·과한 카페인은 피하세요.";
         } else if (weeks < 28) {
-          textEl.textContent = "철분(살코기)+비타민C, 칼슘·식이섬유를 늘리고, 식후 커피(철분 흡수 방해)와 단 간식은 줄이세요.";
+          textEl.textContent = "단백질·칼슘 늘리고 식후 커피와 단 간식은 줄이세요.";
         } else {
-          textEl.textContent = "혈당·부종 관리를 위해 잡곡·저염·단백질 위주로 먹고, 짠 국물·야식·과한 과일은 피하세요.";
+          textEl.textContent = "잡곡·저염·단백질 위주로 먹고 야식·짠 국물은 피하세요.";
         }
       } else if (currentTab === "prep") {
-        labelEl.textContent = "지금 시기 출산준비 포인트";
+        labelEl.textContent = "지금 시기 출산준비";
         if (weeks < 20) {
-          textEl.textContent = "아직 큰 용품을 살 때는 아니에요. 임신 20주 이후부터 카시트·유모차·침대 리스트만 천천히 추려 보세요.";
+          textEl.textContent = "20주 이후부터 카시트·유모차·소독기 천천히 비교해요.";
         } else if (weeks < 32) {
-          textEl.textContent = "임신 20~32주에는 대형 용품(카시트·유모차·아기침대·소독기)을 비교해 두고 핫딜·베이비페어를 노려 보세요.";
+          textEl.textContent = "대형 용품 비교 후 핫딜·베이비페어로 준비하면 좋아요.";
         } else {
-          textEl.textContent = "임신 34~36주경(출산 약 한 달 전)까지 출산가방 싸기와 아기 옷·손수건 세탁을 끝내 두시면 든든해요!";
+          textEl.textContent = "34~36주경까지 출산가방·아기 옷 세탁 마치면 든든해요.";
         }
       } else {
-        labelEl.textContent = "태아보험 가입 가이드";
-        textEl.textContent = "임신 22주 전 & 산모 상령일 전 가입이 유리해요. 실손은 다이렉트 최저가, 종합은 필수 담보 위주로 비교해 보세요.";
+        labelEl.textContent = "태아보험 가입 기준";
+        textEl.textContent = "임신 22주·상령일 전 유리 · 실손은 다이렉트, 종합은 필수 담보만.";
       }
 
       const pickLink = document.getElementById("heroPickLink");
       if (pickLink) {
         let pickKey = "n_1";
-        let pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
+        let pickTitle = "초기 필수 · 솔가 엽산 400 ↗";
 
         if (currentTab === "prep") {
           if (weeks < 28) {
             pickKey = "pr_g1";
-            pickTitle = "선배맘 1위 · 브라이텍스 카시트 가격 보기 ↗";
+            pickTitle = "카시트 1위 · 브라이텍스 듀얼픽스 ↗";
           } else if (weeks < 34) {
             pickKey = "pr_f2";
-            pickTitle = "선배맘 1위 · 유팡 플러스 LED 가격 보기 ↗";
+            pickTitle = "소독기 1위 · 유팡 플러스 LED ↗";
           } else {
             pickKey = "pr_f4";
             pickTitle = "퇴원 필수 · 하기스 네이처메이드 1단계 ↗";
           }
         } else if (currentTab === "nutrients") {
-          if (weeks < 13) {
+          if (weeks < 12) {
             pickKey = "n_1";
-            pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
+            pickTitle = "초기 필수 · 솔가 엽산 400 ↗";
+          } else if (weeks < 16) {
+            pickKey = "n_2";
+            pickTitle = "12~15주 · 써니디드롭스 비타민D ↗";
           } else {
             pickKey = "n_4";
-            pickTitle = "중기 필수 · 솔가 철분 25 오늘 최저가 ↗";
+            pickTitle = "16주~ 필수 · 솔가 철분 25 ↗";
           }
         } else {
-          if (weeks < 13) {
+          if (weeks < 12) {
             pickKey = "n_1";
-            pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
+            pickTitle = "초기 필수 · 솔가 엽산 400 ↗";
+          } else if (weeks < 16) {
+            pickKey = "n_2";
+            pickTitle = "12~15주 · 써니디드롭스 비타민D ↗";
           } else if (weeks < 20) {
             pickKey = "n_4";
-            pickTitle = "중기 필수 · 솔가 철분 25 오늘 최저가 ↗";
+            pickTitle = "16주~ 필수 · 솔가 철분 25 ↗";
           } else if (weeks < 28) {
             pickKey = "pr_g1";
-            pickTitle = "선배맘 1위 · 브라이텍스 카시트 가격 보기 ↗";
+            pickTitle = "카시트 1위 · 브라이텍스 듀얼픽스 ↗";
           } else if (weeks < 34) {
             pickKey = "pr_f2";
-            pickTitle = "선배맘 1위 · 유팡 플러스 LED 가격 보기 ↗";
+            pickTitle = "소독기 1위 · 유팡 플러스 LED ↗";
           } else {
             pickKey = "pr_f4";
             pickTitle = "퇴원 필수 · 하기스 네이처메이드 1단계 ↗";
