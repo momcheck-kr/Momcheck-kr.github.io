@@ -331,12 +331,12 @@
     }
     .quick-shop-link:active { transform: scale(0.97); }
     .top4-card {
-      background: #FCFAF8;
-      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFF7F8 0%, #FCFAF8 100%);
+      border: 1px solid #EED5D9;
       border-radius: 20px;
       padding: 16px 16px 15px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 12px rgba(25, 31, 40, 0.03);
+      box-shadow: 0 4px 16px rgba(216, 91, 110, 0.06);
     }
     .top4-head {
       display: flex;
@@ -421,10 +421,21 @@
       font-weight: 700;
       color: var(--text);
     }
+    .top4-chip.is-first {
+      border-color: rgba(216, 91, 110, 0.38);
+      box-shadow: 0 2px 8px rgba(216, 91, 110, 0.08);
+    }
+    .top4-chip.is-first .top4-chip-num {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
     .top4-chip-cta {
       font-size: 11.5px;
       font-weight: 700;
       color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
       white-space: nowrap;
       flex-shrink: 0;
     }
@@ -2065,7 +2076,7 @@
         <p class="top4-sub">눌러서 오늘 쿠팡 최저가를 바로 확인해 보세요</p>
         <div class="top4-grid">
           ${items.map((x, idx) => `
-            <a class="top4-chip" href="${PRODUCT_LINKS[x.id].url}" target="_blank" rel="noopener">
+            <a class="top4-chip${idx === 0 ? " is-first" : ""}" href="${PRODUCT_LINKS[x.id].url}" target="_blank" rel="noopener">
               <div class="top4-chip-left">
                 <span class="top4-chip-num">0${idx + 1}</span>
                 <div class="top4-chip-info">
