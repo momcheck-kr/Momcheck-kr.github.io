@@ -331,52 +331,96 @@
     }
     .quick-shop-link:active { transform: scale(0.97); }
     .top4-card {
-      background: var(--card);
+      background: #FCFAF8;
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px 15px 14px;
+      border-radius: 20px;
+      padding: 16px 16px 15px;
       margin-bottom: 12px;
-      box-shadow: 0 2px 10px rgba(25, 31, 40, 0.03);
+      box-shadow: 0 2px 12px rgba(25, 31, 40, 0.03);
+    }
+    .top4-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 3px;
     }
     .top4-title {
       font-size: 15px;
       font-weight: 800;
       color: var(--text);
-      margin: 0 0 3px;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+    .top4-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
     .top4-sub {
       font-size: 12px;
       color: var(--sub);
-      margin: 0 0 11px;
+      margin: 0 0 12px;
     }
     .top4-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
+      gap: 8px;
     }
     .top4-chip {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      padding: 9px 10px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(216, 91, 110, 0.22);
+      gap: 4px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid #EBE5E0;
+      box-shadow: 0 1px 4px rgba(25, 31, 40, 0.03);
       text-decoration: none;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
-    .top4-chip:active { transform: scale(0.98); }
+    .top4-chip:active { transform: scale(0.98); border-color: var(--accent); }
+    .top4-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
     .top4-chip-k {
       font-size: 11px;
       font-weight: 700;
-      color: var(--sub);
+      color: #8B7E79;
     }
-    .top4-chip-v {
-      font-size: 12.5px;
+    .top4-chip-num {
+      font-size: 10.5px;
       font-weight: 800;
       color: var(--accent);
+      opacity: 0.85;
+    }
+    .top4-chip-v {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .top4-chip-v span {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .top4-chip-arrow {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
     }
     .progress-row {
       display: flex;
@@ -783,8 +827,7 @@
         <strong id="timingLabel">지금 내 주차 맞춤 안내</strong>
         <span id="timingText">계산 중...</span>
         <div class="hero-pick-row">
-          <a class="hero-pick-link" id="heroPickLink" href="https://link.coupang.com/a/jCM0cvAywm" target="_blank" rel="noopener">국민템 추천 · 솔가 엽산 400 ↗</a>
-          <button class="hero-pick-btn" id="heroPickBtn" type="button">목록 보기 →</button>
+          <a class="hero-pick-link" id="heroPickLink" href="https://link.coupang.com/a/jCM0cvAywm" target="_blank" rel="noopener">12주차 필수 · 솔가 엽산 오늘 최저가 ↗</a>
         </div>
       </div>
 
@@ -1754,15 +1797,12 @@
         textEl.textContent = "임신 22주 전 & 산모 상령일 전 가입이 유리해요. 실손은 다이렉트 최저가, 종합은 필수 담보 위주로 비교해 보세요.";
       }
 
-      const pickBtn = document.getElementById("heroPickBtn");
       const pickLink = document.getElementById("heroPickLink");
-      if (pickBtn && pickLink) {
+      if (pickLink) {
         let pickKey = "n_1";
         let pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
-        let tabKey = "nutrients";
 
         if (currentTab === "prep") {
-          tabKey = "prep";
           if (weeks < 28) {
             pickKey = "pr_g1";
             pickTitle = "선배맘 1위 · 브라이텍스 카시트 가격 보기 ↗";
@@ -1774,7 +1814,6 @@
             pickTitle = "퇴원 필수 · 하기스 네이처메이드 1단계 ↗";
           }
         } else if (currentTab === "nutrients") {
-          tabKey = "nutrients";
           if (weeks < 13) {
             pickKey = "n_1";
             pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
@@ -1786,34 +1825,22 @@
           if (weeks < 13) {
             pickKey = "n_1";
             pickTitle = `${weeks > 0 ? weeks + "주차 " : ""}필수 · 솔가 엽산 오늘 최저가 ↗`;
-            tabKey = "nutrients";
           } else if (weeks < 20) {
             pickKey = "n_4";
             pickTitle = "중기 필수 · 솔가 철분 25 오늘 최저가 ↗";
-            tabKey = "nutrients";
           } else if (weeks < 28) {
             pickKey = "pr_g1";
             pickTitle = "선배맘 1위 · 브라이텍스 카시트 가격 보기 ↗";
-            tabKey = "prep";
           } else if (weeks < 34) {
             pickKey = "pr_f2";
             pickTitle = "선배맘 1위 · 유팡 플러스 LED 가격 보기 ↗";
-            tabKey = "prep";
           } else {
             pickKey = "pr_f4";
             pickTitle = "퇴원 필수 · 하기스 네이처메이드 1단계 ↗";
-            tabKey = "prep";
           }
         }
         pickLink.textContent = pickTitle;
         pickLink.href = PRODUCT_LINKS[pickKey].url;
-        if (currentTab === tabKey) {
-          pickBtn.style.display = "none";
-        } else {
-          pickBtn.style.display = "inline-flex";
-          pickBtn.textContent = tabKey === "nutrients" ? "영양제 목록 →" : "출산준비 목록 →";
-          pickBtn.dataset.targetTab = tabKey;
-        }
       }
     }
 
@@ -2014,21 +2041,32 @@
       const card = document.createElement("section");
       card.className = "top4-card";
       const items = tabKey === "prep" ? [
-        { k: "카시트 1위", v: "브라이텍스 듀얼픽스 ↗", id: "pr_g1" },
-        { k: "소독기 1위", v: "유팡 플러스 LED ↗", id: "pr_f2" },
-        { k: "유모차 인기", v: "부가부 버터플라이 ↗", id: "pr_g2" },
-        { k: "신생아 기저귀", v: "하기스 네이처메이드 ↗", id: "pr_f4" }
+        { k: "카시트 1위", v: "브라이텍스 듀얼픽스", id: "pr_g1" },
+        { k: "소독기 1위", v: "유팡 플러스 LED", id: "pr_f2" },
+        { k: "유모차 인기", v: "부가부 버터플라이", id: "pr_g2" },
+        { k: "신생아 기저귀", v: "하기스 네이처메이드", id: "pr_f4" }
       ] : [
-        { k: "초기 필수 1위", v: "솔가 엽산 400 ↗", id: "n_1" },
-        { k: "입덧에도 편한", v: "써니디드롭스 1000IU ↗", id: "n_2" },
-        { k: "임산부 유산균", v: "유한양행 엘레나 ↗", id: "n_3" },
-        { k: "중기 필수 철분", v: "솔가 철분 25 ↗", id: "n_4" }
+        { k: "초기 필수 1위", v: "솔가 엽산 400", id: "n_1" },
+        { k: "입덧에도 편한", v: "써니디드롭스 1000IU", id: "n_2" },
+        { k: "임산부 유산균", v: "유한양행 엘레나", id: "n_3" },
+        { k: "중기 필수 철분", v: "솔가 철분 25", id: "n_4" }
       ];
       card.innerHTML = `
-        <h2 class="top4-title">★ 선배맘이 제일 많이 찾는 TOP 4</h2>
-        <p class="top4-sub">누르면 오늘 쿠팡 최저가를 바로 확인할 수 있어요</p>
+        <div class="top4-head">
+          <h2 class="top4-title">선배맘들이 가장 많이 고른 필수템</h2>
+          <span class="top4-badge">TOP 4</span>
+        </div>
+        <p class="top4-sub">눌러서 오늘 쿠팡 최저가를 바로 확인해 보세요</p>
         <div class="top4-grid">
-          ${items.map(x => `<a class="top4-chip" href="${PRODUCT_LINKS[x.id].url}" target="_blank" rel="noopener"><span class="top4-chip-k">${x.k}</span><span class="top4-chip-v">${x.v}</span></a>`).join("")}
+          ${items.map((x, idx) => `
+            <a class="top4-chip" href="${PRODUCT_LINKS[x.id].url}" target="_blank" rel="noopener">
+              <div class="top4-chip-top">
+                <span class="top4-chip-k">${x.k}</span>
+                <span class="top4-chip-num">0${idx + 1}</span>
+              </div>
+              <div class="top4-chip-v"><span>${x.v}</span><em class="top4-chip-arrow" style="font-style:normal;">↗</em></div>
+            </a>
+          `).join("")}
         </div>
       `;
       container.appendChild(card);
@@ -2164,14 +2202,6 @@
         container.appendChild(card);
       });
     }
-
-    document.getElementById("heroPickBtn").addEventListener("click", e => {
-      const targetTab = e.currentTarget.dataset.targetTab || "nutrients";
-      currentTab = targetTab;
-      sessionStorage.setItem("active_tab", currentTab);
-      render();
-      document.querySelector(".tabs").scrollIntoView({ behavior: "smooth", block: "start" });
-    });
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
