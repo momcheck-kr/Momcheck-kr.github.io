@@ -276,12 +276,17 @@
       color: var(--quiet);
       margin-bottom: 3px;
     }
-    .hero-pick-btn {
-      appearance: none;
+    .hero-pick-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
       margin-top: 9px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--accent);
+    }
+    .hero-pick-link {
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
       border-radius: 10px;
       padding: 7px 11px;
       font: inherit;
@@ -289,10 +294,42 @@
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+    }
+    .hero-pick-link:active { transform: scale(0.98); }
+    .hero-pick-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       cursor: pointer;
     }
     .hero-pick-btn:active { transform: scale(0.98); }
+    .quick-shop-row {
+      margin-top: 7px;
+    }
+    .quick-shop-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid rgba(216, 91, 110, 0.22);
+    }
+    .quick-shop-link:active { transform: scale(0.97); }
     .progress-row {
       display: flex;
       justify-content: space-between;
@@ -697,7 +734,10 @@
       <div class="timing-box" id="timingBox">
         <strong id="timingLabel">지금 내 주차 맞춤 안내</strong>
         <span id="timingText">계산 중...</span>
-        <div><button class="hero-pick-btn" id="heroPickBtn" type="button">지금 챙길 추천템 · 엽산 · 비타민D 보기 →</button></div>
+        <div class="hero-pick-row">
+          <a class="hero-pick-link" id="heroPickLink" href="https://link.coupang.com/a/jCKk2oTBIG" target="_blank" rel="noopener">지금 1위 추천 · 임산부 엽산 보기 ↗</a>
+          <button class="hero-pick-btn" id="heroPickBtn" type="button">목록 보기 →</button>
+        </div>
       </div>
 
       <div id="progressWrap">
@@ -1667,23 +1707,36 @@
       }
 
       const pickBtn = document.getElementById("heroPickBtn");
-      if (pickBtn) {
+      const pickLink = document.getElementById("heroPickLink");
+      if (pickBtn && pickLink) {
+        let pickKey = "n_1";
+        let pickTitle = "지금 필수 추천 · 임산부 엽산 인기제품 ↗";
+        let tabKey = "nutrients";
         if (weeks < 13) {
-          pickBtn.textContent = "지금 챙길 추천템 · 엽산 · 비타민D 보기 →";
-          pickBtn.dataset.targetTab = "nutrients";
+          pickKey = "n_1";
+          pickTitle = "지금 필수 추천 · 임산부 엽산 인기제품 ↗";
+          tabKey = "nutrients";
         } else if (weeks < 20) {
-          pickBtn.textContent = "지금 챙길 추천템 · 철분제 · 유산균 보기 →";
-          pickBtn.dataset.targetTab = "nutrients";
+          pickKey = "n_4";
+          pickTitle = "지금 필수 추천 · 임산부 철분제 인기제품 ↗";
+          tabKey = "nutrients";
         } else if (weeks < 28) {
-          pickBtn.textContent = "지금 챙길 추천템 · 카시트 · 유모차 보기 →";
-          pickBtn.dataset.targetTab = "prep";
+          pickKey = "pr_g1";
+          pickTitle = "지금 필수 추천 · 신생아 카시트 인기순 ↗";
+          tabKey = "prep";
         } else if (weeks < 34) {
-          pickBtn.textContent = "지금 챙길 추천템 · 소독기 · 분유포트 보기 →";
-          pickBtn.dataset.targetTab = "prep";
+          pickKey = "pr_f2";
+          pickTitle = "지금 필수 추천 · 젖병소독기·분유포트 ↗";
+          tabKey = "prep";
         } else {
-          pickBtn.textContent = "지금 챙길 추천템 · 출산가방 · 아기세제 보기 →";
-          pickBtn.dataset.targetTab = "prep";
+          pickKey = "pr_f4";
+          pickTitle = "지금 필수 추천 · 신생아 기저귀 1단계 ↗";
+          tabKey = "prep";
         }
+        pickLink.textContent = pickTitle;
+        pickLink.href = PRODUCT_LINKS[pickKey].url;
+        pickBtn.textContent = tabKey === "nutrients" ? "영양제 목록 →" : "출산준비 목록 →";
+        pickBtn.dataset.targetTab = tabKey;
       }
     }
 
@@ -1965,6 +2018,7 @@
               <div class="item-body">
                 <div class="item-title">${it.title}${badge}</div>
                 ${it.note ? `<div class="item-note">${it.note}</div>` : ""}
+                ${PRODUCT_LINKS[it.id] ? `<div class="quick-shop-row"><a class="quick-shop-link" href="${PRODUCT_LINKS[it.id].url}" target="_blank" rel="noopener">${PRODUCT_LINKS[it.id].label}</a></div>` : ""}
               </div>
               ${(it.detail || linksHtml) ? `<svg class="chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>` : ""}
             </div>
@@ -1982,6 +2036,11 @@
             chkHit.addEventListener("keydown", e => {
               if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleCheck(e); }
             });
+          }
+
+          const quickLink = wrap.querySelector(".quick-shop-link");
+          if (quickLink) {
+            quickLink.addEventListener("click", e => { e.stopPropagation(); });
           }
 
           const row = wrap.querySelector(".item");
