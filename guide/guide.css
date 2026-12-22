@@ -49,7 +49,8 @@ a:focus-visible { outline: 2px solid var(--key); outline-offset: 3px; border-rad
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
 }
 .brand {
   display: inline-flex;
@@ -74,6 +75,12 @@ a:focus-visible { outline: 2px solid var(--key); outline-offset: 3px; border-rad
 .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
 .brand-text strong { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
 .brand-text small { font-size: 11.5px; color: var(--quiet); font-weight: 600; }
+.top-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
 .hub-link {
   font-size: 12.5px;
   font-weight: 700;
@@ -85,6 +92,18 @@ a:focus-visible { outline: 2px solid var(--key); outline-offset: 3px; border-rad
   padding: 7px 12px;
   white-space: nowrap;
 }
+.home-link {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--on-key);
+  text-decoration: none;
+  background: var(--key);
+  border: 1px solid var(--key);
+  border-radius: 999px;
+  padding: 7px 12px;
+  white-space: nowrap;
+}
+.home-link:hover { color: var(--on-key); }
 
 .crumbs {
   font-size: 12.5px;
@@ -397,6 +416,35 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 }
 .site-footer a { color: var(--quiet); text-decoration: none; }
 .site-footer a:hover { color: var(--key); }
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.footer-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  flex: 1 1 210px;
+  max-width: 360px;
+}
+.footer-nav a:hover { color: var(--text); border-color: var(--soft-line); }
+.footer-nav .footer-home { background: var(--key); border-color: var(--key); color: var(--on-key); }
+.footer-nav .footer-home:hover { background: #C94E62; border-color: #C94E62; color: var(--on-key); }
+.footer-nav .footer-sub { background: var(--accent-soft); border-color: rgba(216, 91, 110, 0.22); color: var(--key); }
+.footer-nav .footer-sub:hover { color: var(--key); border-color: rgba(216, 91, 110, 0.4); }
 
 /* 허브 목록 */
 .cat-title {
@@ -451,6 +499,6 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 @media print {
   body { background: #fff; padding: 0; }
-  .guide-top, .hub-link, .cta, .related, .toc { display: none; }
+  .guide-top, .hub-link, .home-link, .top-links, .footer-nav, .cta, .related, .toc { display: none; }
   .card, .hero { border-color: #ddd; break-inside: avoid; }
 }

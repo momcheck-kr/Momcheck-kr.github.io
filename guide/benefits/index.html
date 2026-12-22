@@ -107,7 +107,10 @@
       </span>
       <span class="brand-text"><strong>맘체크</strong><small>임신·출산 가이드</small></span>
     </a>
-    <a class="hub-link" href="../">가이드 목록</a>
+    <div class="top-links">
+      <a class="hub-link" href="../">가이드 목록</a>
+      <a class="home-link" href="../../">맘체크 홈</a>
+    </div>
   </header>
 
   <main class="wrap">
@@ -426,10 +429,14 @@
   </main>
 
   <footer class="site-footer">
-    <p><a href="../../">맘체크 홈</a> · <a href="../">가이드 전체 보기</a></p>
+    <nav class="footer-nav" aria-label="하단 이동">
+      <a class="footer-home" href="../../">← 맘체크 체크리스트로 돌아가기</a>
+      <a class="footer-sub" href="../">가이드 전체 보기</a>
+    </nav>
     <p>ⓒ 맘체크 (MomCheck)</p>
   </footer>
 
+  <script src="../guide-nav.js"></script>
   <script>
     (function () {
       if (typeof gtag !== "function") return;
@@ -439,7 +446,7 @@
         page_title: document.title,
         page_location: url,
         page_path: new URL(url).pathname,
-        user_mode: "public",
+        user_mode: (window.__momcheckFamily ? "family" : "public"),
         content_group: "guide"
       });
     })();
