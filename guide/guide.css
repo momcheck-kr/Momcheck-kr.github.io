@@ -260,6 +260,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   gap: 8px;
   margin: 14px 0 4px;
 }
+.facts.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .fact {
   background: var(--fill);
   border-radius: 14px;
@@ -439,7 +440,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .card { padding: 18px 16px 20px; border-radius: 18px; }
   .card h2 { font-size: 18.5px; }
   .toc ol { columns: 1; }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts, .facts.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cta { padding: 16px; gap: 12px; }
   .cta-badge { width: 48px; height: 48px; border-radius: 16px; }
   .cta-badge svg { width: 40px; height: 40px; }
