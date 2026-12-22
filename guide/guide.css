@@ -398,6 +398,15 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .site-footer a:hover { color: var(--key); }
 
 /* 허브 목록 */
+.cat-title {
+  margin: 24px 4px 10px;
+  font-size: 16.5px;
+  line-height: 1.45;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.cat-title:first-of-type { margin-top: 4px; }
 .guide-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .guide-list a {
   display: block;
