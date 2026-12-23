@@ -302,6 +302,13 @@
       border-radius: 16px;
       padding: 12px 14px 12px;
     }
+    .due-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 22px;
+    }
     .due-field-label {
       font-size: 13px;
       font-weight: 800;
@@ -319,14 +326,13 @@
       outline-offset: 1px;
     }
     .due-saved {
-      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 40px;
-      min-width: 76px;
-      padding: 0 4px;
-      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      font-size: 11px;
       font-weight: 700;
       color: var(--key);
       white-space: nowrap;
@@ -1162,10 +1168,12 @@
 
       <div class="hero-controls">
         <div class="due-card" id="dueCard">
-          <label class="due-field-label" for="dueInput">📅 출산예정일</label>
+          <div class="due-head">
+            <label class="due-field-label" for="dueInput">📅 출산예정일</label>
+            <span class="due-saved" id="dueSaved" role="status" aria-live="polite">✓ 자동 저장됨</span>
+          </div>
           <div class="due-row">
             <input class="due-input is-primary" id="dueInput" type="date" value="2027-07-01" aria-label="출산예정일" />
-            <span class="due-saved" id="dueSaved" role="status" aria-live="polite">✓ 자동 저장됨</span>
           </div>
           <p class="due-hint">출산예정일을 넣으면 내 주차별 체크리스트로 바뀌어요</p>
         </div>
