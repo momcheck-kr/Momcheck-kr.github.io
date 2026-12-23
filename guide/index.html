@@ -3,14 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-THHZSNQVGW"></script>
+  <!-- Google tag (gtag.js) · 본인 기기 통계 제외: ?notrack=1 설정 / ?notrack=0 해제 (localStorage: kongdak_notrack) -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('set', 'send_page_view', false);
-    gtag('js', new Date());
-    gtag('config', 'G-THHZSNQVGW', { send_page_view: false });
+    (function () {
+      var KEY = "kongdak_notrack", skip = false;
+      try {
+        var nt = new URLSearchParams(window.location.search).get("notrack");
+        if (nt === "1") localStorage.setItem(KEY, "1");
+        else if (nt === "0") localStorage.removeItem(KEY);
+        skip = localStorage.getItem(KEY) === "1";
+      } catch (e) {}
+      window["ga-disable-G-THHZSNQVGW"] = skip;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      // 자동 page_view 끄기: 현재 gtag.js는 config 옵션만으로 막히지 않아 gtag('set')도 함께 호출(gtag('js') 이전에 설정)
+      gtag("set", "send_page_view", false);
+      gtag("js", new Date());
+      gtag("config", "G-THHZSNQVGW", { send_page_view: false });
+      if (!skip) {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-THHZSNQVGW";
+        document.head.appendChild(s);
+      }
+    })();
   </script>
   <title>임신·출산 가이드 — 주차별 증상·검사·지원금·출산준비 | 콩닥체크</title>
   <meta name="description" content="콩닥체크 임신·출산 가이드 14편 모음. 임신 12주차·20주차 증상과 태동, 주차별 체크리스트, 초음파 태아 크기, 임신성 당뇨·NIPT 검사, 임신 중 예방접종, 지원금·출산휴가·육아휴직, 산후조리원·신생아 예방접종까지 한 곳에서 확인하세요." />

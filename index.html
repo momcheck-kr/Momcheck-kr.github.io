@@ -3,15 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-THHZSNQVGW"></script>
+  <!-- Google tag (gtag.js) · 본인 기기 통계 제외: ?notrack=1 설정 / ?notrack=0 해제 (localStorage: kongdak_notrack) -->
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    // 자동 page_view 끄기: 현재 gtag.js는 config 옵션만으로 막히지 않아 gtag('set')도 함께 호출(gtag('js') 이전에 설정)
-    gtag('set', 'send_page_view', false);
-    gtag('js', new Date());
-    gtag('config', 'G-THHZSNQVGW', { send_page_view: false });
+    (function () {
+      var KEY = "kongdak_notrack", skip = false;
+      try {
+        var nt = new URLSearchParams(window.location.search).get("notrack");
+        if (nt === "1") localStorage.setItem(KEY, "1");
+        else if (nt === "0") localStorage.removeItem(KEY);
+        skip = localStorage.getItem(KEY) === "1";
+      } catch (e) {}
+      window["ga-disable-G-THHZSNQVGW"] = skip;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      // 자동 page_view 끄기: 현재 gtag.js는 config 옵션만으로 막히지 않아 gtag('set')도 함께 호출(gtag('js') 이전에 설정)
+      gtag("set", "send_page_view", false);
+      gtag("js", new Date());
+      gtag("config", "G-THHZSNQVGW", { send_page_view: false });
+      if (!skip) {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-THHZSNQVGW";
+        document.head.appendChild(s);
+      }
+    })();
   </script>
   <title>콩닥체크 · 임신 지원금·식단·영양제·태아보험·산전검사·출산준비</title>
   <meta name="description" content="출산예정일만 입력하면 임신 주차별 지원금, 식단, 영양제, 태아보험, 산전검사, 출산준비를 한눈에 체크할 수 있는 무료 웹 체크리스트입니다." />
