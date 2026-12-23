@@ -1,4 +1,4 @@
-/* 맘체크 가이드 공통 스타일 — 메인 앱(index.html)의 색감·토큰을 그대로 이어받습니다. */
+/* 콩닥체크 가이드 공통 스타일 — 메인 앱(index.html)의 색감·토큰을 그대로 이어받습니다. */
 :root {
   color-scheme: only light;
   --ground: #FAF7F5;
