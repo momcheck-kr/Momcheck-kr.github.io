@@ -67,6 +67,12 @@
     .opt-btn.is-active { background: var(--accent-soft); border-color: var(--key); color: var(--key); box-shadow: 0 0 0 1px var(--key) inset; }
     .opt-btn.is-active small { color: #B4475A; }
     .opt-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .opt-row.local-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .opt-row.local-grid .opt-btn { flex: initial; width: 100%; min-width: 0; }
+    .opt-row.local-grid .opt-btn .opt-name { display: block; }
+    .opt-row.local-grid .opt-btn.wide2 { grid-column: 1 / -1; }
+
+    .calc-table tr.row-note td { background: #FFFDF8; color: #6B7280; font-size: 11.5px; font-weight: 600; line-height: 1.6; padding: 8px 12px; white-space: normal; text-align: left; }
 
     .calc-result {
       background: linear-gradient(180deg, #FFF8F9 0%, #FFFFFF 100%);
@@ -165,6 +171,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "인구감소지역 등 정부가 정한 우대지역이 해당되며, 아이맞이지원금 +500만 원과 아동기본수당 월 +10만 원(절반 현금·절반 지역화폐)이 추가돼요. 실제 적용 지역은 복지로·정부24에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "지역별 임산부 교통비는 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2026년 12월 기준으로 서울은 첫째 70만 원·둘째 80만 원·셋째 이상 100만 원(바우처, 2026년 3월 조례 개정), 인천 50만 원(인천e음 포인트), 경기 분만취약지 6곳은 최대 100만 원(2026년 12월 예산 소진으로 신규 접수 중단), 충북 군 지역 8곳은 단태아 최대 50만 원·다태아 최대 100만 원, 전북 출산취약지 7곳은 최대 70만 원, 천안은 50만 원(참고)이에요. 대전은 바우처 택시 월 2만 원(월 최대 4회)이 별도로 지원되어 현금·일시금 합계에 포함하지 않았어요. 거주 기간·신청 시기·예산에 따라 달라질 수 있으니 주소지 보건소나 정부24(보조금24)에서 확인하세요."
           }
         },
         {
@@ -296,11 +310,16 @@
 
       <div class="calc-group">
         <div class="calc-label" id="lbl-local">지자체 임산부 교통비 참고 <span class="opt-tag">선택 · 거주지 확인 필요</span></div>
-        <div class="opt-row short" role="group" aria-labelledby="lbl-local" data-group="local">
-          <button type="button" class="opt-btn is-active" data-value="none" aria-pressed="true">선택 안 함</button>
-          <button type="button" class="opt-btn" data-value="seoul" aria-pressed="false">서울 70만</button>
-          <button type="button" class="opt-btn" data-value="incheon" aria-pressed="false">인천 50만</button>
-          <button type="button" class="opt-btn" data-value="cheonan" aria-pressed="false">천안 50만</button>
+        <div class="opt-row local-grid" role="group" aria-labelledby="lbl-local" data-group="local">
+          <button type="button" class="opt-btn is-active" data-value="none" aria-pressed="true"><span class="opt-name">선택 안 함</span><small data-local-short>0만 원 · 거주지 교통비 미포함</small></button>
+          <button type="button" class="opt-btn" data-value="seoul" aria-pressed="false"><span class="opt-name">서울특별시</span><small data-local-short>70만 원 (첫째 70·둘째 80·셋째 100)</small></button>
+          <button type="button" class="opt-btn" data-value="incheon" aria-pressed="false"><span class="opt-name">인천광역시</span><small data-local-short>50만 원 · 인천e음 포인트</small></button>
+          <button type="button" class="opt-btn" data-value="gyeonggi" aria-pressed="false"><span class="opt-name">경기 분만취약지 6곳</span><small data-local-short>최대 100만 원 · 접수 중단</small></button>
+          <button type="button" class="opt-btn" data-value="chungbuk" aria-pressed="false"><span class="opt-name">충북 군 지역 8곳</span><small data-local-short>50만 원 (단태아 50·다태아 100)</small></button>
+          <button type="button" class="opt-btn" data-value="jeonbuk" aria-pressed="false"><span class="opt-name">전북 출산취약지 7곳</span><small data-local-short>최대 70만 원</small></button>
+          <button type="button" class="opt-btn" data-value="cheonan" aria-pressed="false"><span class="opt-name">충남 천안시 (참고)</span><small data-local-short>50만 원 · 참고</small></button>
+          <button type="button" class="opt-btn" data-value="daejeon" aria-pressed="false"><span class="opt-name">대전광역시</span><small data-local-short>0만 원 · 바우처 택시 별도</small></button>
+          <button type="button" class="opt-btn wide2" data-value="other" aria-pressed="false"><span class="opt-name">그 외 시·군·구</span><small data-local-short>0만 원 · 보건소/정부24 확인</small></button>
         </div>
       </div>
     </section>
@@ -337,7 +356,7 @@
         <li><strong>아동기본수당</strong>13세 미만 아동에게 매달 지급. 기본지역 월 20만 원, 우대지역 월 30만 원(절반 현금·절반 지역화폐). 이 계산기는 출생 후 24개월분만 합계에 넣었어요.</li>
         <li><strong>0~1세 가정보육 가산</strong>0~1세 아이를 가정에서 돌보면 아동기본수당에 월 30만 원 현금을 더해요(24개월 기준 720만 원). 어린이집에 다니면 가산 대신 영유아보육료가 지원돼요.</li>
         <li><strong>국민행복카드 임신·출산 진료비</strong>단태아 100만 원, 다태아 기본 140만 원. 임신 20주 이상 유지·출산 시 태아당 100만 원까지 추가 지급되어 쌍둥이는 총 200만 원까지 받을 수 있어요.</li>
-        <li><strong>지자체 임산부 교통비 (참고)</strong>서울 70만 원+(다자녀 추가), 인천·천안 50만 원. 거주 기간·신청 시기·사용처가 지자체마다 달라 <strong>거주지 확인이 필요해요.</strong></li>
+        <li><strong>지자체 임산부 교통비 (참고)</strong>서울 70~100만 원(첫째 70·둘째 80·셋째 이상 100만, 2026.3 조례 개정), 인천 50만 원, 경기 분만취약지 6곳 최대 100만 원(2026.12 예산 소진으로 신규 접수 중단), 충북 군 지역 8곳 단태아 최대 50만·다태아 최대 100만 원, 전북 출산취약지 7곳 최대 70만 원, 천안 50만 원(참고). 대전은 바우처 택시 월 2만 원(월 최대 4회) 별도 지원으로 현금 합계에 넣지 않았어요. 거주 기간·신청 시기·사용처가 지자체마다 달라 <strong>거주지 확인이 필요해요.</strong></li>
         <li><strong>계산에서 뺀 항목</strong>산후도우미(산모·신생아 건강관리), 기저귀·조제분유 바우처, 출산휴가·육아휴직 급여, 지자체 출산지원금, 세제 혜택은 소득·고용·지역 조건에 따라 달라 이 합계에 넣지 않았어요.</li>
       </ul>
     </section>
@@ -355,6 +374,10 @@
       <div class="faq-item">
         <h3><span>Q.</span>우대지역은 어떤 곳인가요?</h3>
         <p>인구감소지역 등 정부가 정한 우대지역이 해당되며, 아이맞이지원금 +500만 원과 아동기본수당 월 +10만 원(절반 현금·절반 지역화폐)이 추가돼요. 실제 적용 지역은 복지로·정부24에서 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>지역별 임산부 교통비는 얼마나 되나요?</h3>
+        <p>2026년 12월 기준으로 서울은 첫째 70만 원·둘째 80만 원·셋째 이상 100만 원(바우처, 2026년 3월 조례 개정), 인천 50만 원(인천e음 포인트), 경기 분만취약지 6곳은 최대 100만 원(2026년 12월 예산 소진으로 신규 접수 중단), 충북 군 지역 8곳은 단태아 최대 50만 원·다태아 최대 100만 원, 전북 출산취약지 7곳은 최대 70만 원, 천안은 50만 원(참고)이에요. 대전은 바우처 택시 월 2만 원(월 최대 4회)이 별도로 지원되어 현금·일시금 합계에 포함하지 않았어요. 거주 기간·신청 시기·예산에 따라 달라질 수 있으니 주소지 보건소나 정부24(보조금24)에서 확인하세요.</p>
       </div>
       <div class="faq-item">
         <h3><span>Q.</span>국민행복카드 임신·출산 진료비는 다태아도 같은가요?</h3>
@@ -422,15 +445,74 @@
         rank: { first: "첫째", second: "둘째", third: "셋째 이상" },
         region: { general: "일반지역", pref: "우대지역" },
         care: { home: "0~1세 가정보육", daycare: "어린이집 등원" },
-        fetus: { single: "단태아", multi: "다태아" },
-        local: { none: "선택 안 함", seoul: "서울 70만 원", incheon: "인천 50만 원", cheonan: "천안 50만 원" }
+        fetus: { single: "단태아", multi: "다태아" }
       };
 
+      function seoulAmount(s) {
+        return s.rank === "first" ? 70 : (s.rank === "second" ? 80 : 100);
+      }
+
+      function chungbukAmount(s) {
+        return s.fetus === "multi" ? 100 : 50;
+      }
+
+      var LOCAL_NOTE_BASE = "2026년 12월 기준 확인된 광역·대표 사업 참고치이며, 2027년 예산·조례에 따라 변동될 수 있음. 그 외 지역은 주소지 보건소 또는 정부24(보조금24) 확인.";
+
       var LOCAL = {
-        none: { sub: "선택 안 함 · 거주지·신청 시기 확인 필요", amount: 0 },
-        seoul: { sub: "서울 70만 원 (다자녀 2자녀 80만·3자녀 이상 100만) · 임신 확인 시~출산 후 6개월", amount: 70 },
-        incheon: { sub: "인천 50만 원 (인천e음 포인트) · 임신 12주~출산 후 3개월, 6개월 이상 거주 요건", amount: 50 },
-        cheonan: { sub: "천안 50만 원 (천안사랑카드) · 임신 12주~출산 후 3개월, 6개월 이상 거주 요건", amount: 50 }
+        none: {
+          short: function () { return "0만 원 · 거주지 교통비 미포함"; },
+          sub: function () { return "거주지 교통비 미포함"; },
+          amount: function () { return 0; },
+          note: ""
+        },
+        seoul: {
+          short: function (s) { return man(seoulAmount(s)) + " (첫째 70·둘째 80·셋째 100)"; },
+          sub: function (s) { return "바우처 " + man(seoulAmount(s)) + " · 첫째 70만·둘째 80만·셋째 이상 100만 · 2026.3 조례 개정 기준 · 3개월 이상 거주"; },
+          amount: seoulAmount,
+          note: ""
+        },
+        incheon: {
+          short: function () { return "50만 원 · 인천e음 포인트"; },
+          sub: function () { return "인천e음 포인트 50만 원 · 전기차 이용자는 현금 · 6개월 이상 거주"; },
+          amount: function () { return 50; },
+          note: ""
+        },
+        gyeonggi: {
+          short: function () { return "최대 100만 원 · 접수 중단"; },
+          sub: function () { return "최대 100만 원 · 안성·포천·양평·여주·가평·연천 · 국민행복카드 포인트 · 참고: 2026.12 예산 소진으로 신규 접수 중단 상태, 2027년 재개 여부 확인 필요"; },
+          amount: function () { return 100; },
+          note: "경기 분만취약지 6곳은 2026.12 예산 소진으로 신규 접수 중단 상태이며, 2027년 재개 여부 확인 필요."
+        },
+        chungbuk: {
+          short: function (s) { return man(chungbukAmount(s)) + " (단태아 50·다태아 100)"; },
+          sub: function (s) { return "최대 " + man(chungbukAmount(s)) + " · 단태아 최대 50만·다태아 최대 100만 · 보은·옥천·영동·증평·진천·괴산·음성·단양 · 실비 지원(1회 최대 5만 원)"; },
+          amount: chungbukAmount,
+          note: ""
+        },
+        jeonbuk: {
+          short: function () { return "최대 70만 원"; },
+          sub: function () { return "최대 70만 원 · 완주·진안·무주·장수·임실·순창·부안 · 산전진찰 15회×4만 + 분만 10만 실비"; },
+          amount: function () { return 70; },
+          note: ""
+        },
+        cheonan: {
+          short: function () { return "50만 원 · 참고"; },
+          sub: function () { return "천안 50만 원(참고) · 천안사랑카드 · 거주지 조건·2027년 지속 여부 확인 필요"; },
+          amount: function () { return 50; },
+          note: "천안은 거주지 조건·2027년 지속 여부 확인 필요."
+        },
+        daejeon: {
+          short: function () { return "0만 원 · 바우처 택시 별도"; },
+          sub: function () { return "합계 0원 (별도 바우처) · 바우처 택시 월 2만 원(월 최대 4회) 별도 지원 · 현금/일시금 합계 미포함"; },
+          amount: function () { return 0; },
+          note: "대전은 바우처 택시 월 2만 원(월 최대 4회) 별도 지원으로 현금/일시금 합계에 포함하지 않음."
+        },
+        other: {
+          short: function () { return "0만 원 · 보건소/정부24 확인"; },
+          sub: function () { return "합계 0원 · 광역 공통 사업 외 개별 시·군·구 조례·보건소/정부24 확인 필요"; },
+          amount: function () { return 0; },
+          note: "거주지 시·군·구 개별 조례는 보건소 또는 정부24(보조금24)에서 확인 필요."
+        }
       };
 
       function man(amount) {
@@ -514,8 +596,9 @@
         var loc = LOCAL[s.local];
         rows.push({
           title: "지자체 임산부 교통비 (참고)",
-          sub: loc.sub,
-          amount: loc.amount
+          sub: loc.sub(s),
+          amount: loc.amount(s),
+          note: LOCAL_NOTE_BASE + (loc.note ? " " + loc.note : "")
         });
 
         var total = rows.reduce(function (sum, r) { return sum + r.amount; }, 0);
@@ -561,8 +644,24 @@
           tr.appendChild(th);
           tr.appendChild(td);
           body.appendChild(tr);
+          if (row.note) {
+            var ntr = document.createElement("tr");
+            ntr.className = "row-note";
+            var ntd = document.createElement("td");
+            ntd.colSpan = 2;
+            ntd.textContent = row.note;
+            ntr.appendChild(ntd);
+            body.appendChild(ntr);
+          }
         });
         document.getElementById("breakdownTotal").textContent = man(r.total);
+
+        var localBtns = document.querySelectorAll('.opt-row[data-group="local"] .opt-btn');
+        Array.prototype.forEach.call(localBtns, function (b) {
+          var val = b.getAttribute("data-value");
+          var subEl = b.querySelector("[data-local-short]");
+          if (subEl && LOCAL[val]) subEl.textContent = LOCAL[val].short(s);
+        });
       }
 
       var groups = document.querySelectorAll(".opt-row[data-group]");
