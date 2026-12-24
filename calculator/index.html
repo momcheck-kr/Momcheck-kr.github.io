@@ -29,19 +29,19 @@
     })();
   </script>
   <title>2027 출생아 지원금 계산기 — 아이맞이지원금·아동기본수당 | 콩닥체크</title>
-  <meta name="description" content="2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요." />
+  <meta name="description" content="2027년 출생아 전국 공통(국비) 지원금 계산기. 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만, 우대지역 +500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요. 지자체 출생축하금·산후조리비·임산부 교통비는 따로 확인하세요." />
   <link rel="canonical" href="https://momcheck-kr.github.io/calculator/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="콩닥체크 (KongdakCheck)" />
   <meta property="og:title" content="2027 출생아 지원금 계산기 — 아이맞이지원금·아동기본수당" />
-  <meta property="og:description" content="2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요." />
+  <meta property="og:description" content="2027년 출생아 전국 공통(국비) 지원금 계산기. 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만, 우대지역 +500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요. 지자체 출생축하금·산후조리비·임산부 교통비는 따로 확인하세요." />
   <meta property="og:url" content="https://momcheck-kr.github.io/calculator/" />
   <meta property="og:image" content="https://momcheck-kr.github.io/og-image-kongdakcheck.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="2027 출생아 지원금 계산기 — 아이맞이지원금·아동기본수당" />
-  <meta name="twitter:description" content="2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요." />
+  <meta name="twitter:description" content="2027년 출생아 전국 공통(국비) 지원금 계산기. 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만, 우대지역 +500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요. 지자체 출생축하금·산후조리비·임산부 교통비는 따로 확인하세요." />
   <meta name="twitter:image" content="https://momcheck-kr.github.io/og-image-kongdakcheck.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
   <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
@@ -52,7 +52,6 @@
     .calc-card { padding-bottom: 20px; }
     .calc-group + .calc-group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
     .calc-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14.5px; font-weight: 800; margin-bottom: 8px; }
-    .calc-label .opt-tag { font-size: 11px; font-weight: 700; color: var(--quiet); background: var(--fill); border-radius: 999px; padding: 2px 8px; line-height: 1.5; }
     .opt-row { display: flex; flex-wrap: wrap; gap: 7px; }
     .opt-btn {
       appearance: none; font: inherit; text-align: left; cursor: pointer;
@@ -67,35 +66,6 @@
     .opt-btn.is-active { background: var(--accent-soft); border-color: var(--key); color: var(--key); box-shadow: 0 0 0 1px var(--key) inset; }
     .opt-btn.is-active small { color: #B4475A; }
     .opt-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
-    .opt-row.local-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-    .opt-row.local-grid .opt-btn { flex: initial; width: 100%; min-width: 0; }
-    .opt-row.local-grid .opt-btn .opt-name { display: block; }
-    .opt-row.local-grid .opt-btn.wide2 { grid-column: 1 / -1; }
-
-    .local-picker { position: relative; }
-    .local-trigger {
-      appearance: none; font: inherit; text-align: left; cursor: pointer;
-      width: 100%; display: flex; align-items: center; gap: 10px;
-      min-height: 56px; padding: 10px 14px;
-      border-radius: 16px; border: 1px solid var(--border); background: #fff; color: var(--text);
-      transition: border-color 120ms ease-out, background 120ms ease-out, box-shadow 120ms ease-out;
-    }
-    .local-trigger:hover { border-color: var(--key); }
-    .local-trigger:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
-    .local-trigger.is-set { background: var(--accent-soft); border-color: var(--key); box-shadow: 0 0 0 1px var(--key) inset; }
-    .local-trigger-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
-    .local-trigger-name { font-size: 14px; font-weight: 800; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .local-trigger-summary { font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--quiet); }
-    .local-trigger.is-set .local-trigger-name { color: var(--key); }
-    .local-trigger.is-set .local-trigger-summary { color: #B4475A; }
-    .local-trigger-arrow { flex: 0 0 auto; font-size: 14px; line-height: 1; color: var(--quiet); }
-    .local-trigger.is-set .local-trigger-arrow { color: var(--key); }
-    .local-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 220ms ease, visibility 0s linear 220ms; }
-    .local-picker.is-open .local-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 220ms ease, visibility 0s linear 0s; }
-    .local-panel-inner { overflow: hidden; }
-    .local-panel .opt-row.local-grid { padding-top: 7px; }
-
-    .calc-table tr.row-note td { background: #FFFDF8; color: #6B7280; font-size: 11.5px; font-weight: 600; line-height: 1.6; padding: 8px 12px; white-space: normal; text-align: left; }
 
     .calc-result {
       background: linear-gradient(180deg, #FFF8F9 0%, #FFFFFF 100%);
@@ -108,6 +78,19 @@
     .result-note { margin-top: 12px; background: #FFFFFF; border: 1px solid var(--soft-line); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; color: #374151; }
     .result-note strong { display: block; font-size: 13px; color: var(--key); margin-bottom: 2px; }
     .result-note[hidden] { display: none; }
+
+    .local-info {
+      margin-top: 14px; background: #FFFFFF; border: 1px solid var(--soft-line); border-radius: 18px; padding: 15px 16px 14px;
+    }
+    .local-info h2 { margin: 0 0 5px; font-size: 14.5px; font-weight: 800; line-height: 1.45; color: var(--text); }
+    .local-info p { margin: 0 0 11px; font-size: 13px; line-height: 1.65; color: #4B5563; word-break: keep-all; }
+    .local-info a {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 13px; font-weight: 800; text-decoration: none; color: var(--key);
+      background: var(--fill); border: 1px solid var(--soft-line); border-radius: 999px; padding: 8px 13px; line-height: 1.3;
+      transition: border-color 120ms ease-out, background 120ms ease-out;
+    }
+    .local-info a:hover { border-color: var(--key); background: var(--accent-soft); }
 
     .calc-table tbody th { white-space: normal; font-weight: 800; font-size: 13.5px; line-height: 1.5; }
     .calc-table tbody th .row-sub { display: block; font-weight: 600; font-size: 11.5px; color: var(--quiet); line-height: 1.5; margin-top: 2px; }
@@ -140,7 +123,7 @@
         "2027 지원금 계산기"
       ],
       "url": "https://momcheck-kr.github.io/calculator/",
-      "description": "2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요.",
+      "description": "2027년 출생아 전국 공통(국비) 지원금 계산기. 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만, 우대지역 +500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요. 지자체 출생축하금·산후조리비·임산부 교통비는 따로 확인하세요.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "browserRequirements": "모던 웹 브라우저(스마트폰·태블릿·PC)",
@@ -198,10 +181,10 @@
         },
         {
           "@type": "Question",
-          "name": "지역별 임산부 교통비는 얼마나 되나요?",
+          "name": "출생축하금·산후조리비·임산부 교통비 등 지자체 혜택도 포함되나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "2026년 12월 기준으로 서울은 양육자녀 수+태아 수 합계 기준 70~100만 원(1명 70만·2명 80만·3명 이상 100만 — 첫째 단태 70만, 첫째 쌍둥이 80만, 둘째 단태 80만, 둘째 쌍둥이 100만, 셋째 이상 100만; 바우처, 2026년 3월 조례 개정, 2026.7.1부터 주유소는 서울시 내 제한·대중교통·택시·철도 전국, 임신~출산 후 6개월 신청·출산 후 1년 사용·3개월 이상 거주), 인천 50만 원(인천e음 포인트·전기차 현금, 6개월 이상 거주, 임신 12주~출산 후 90일 신청, 인천 출생등록 필수), 경기 분만취약지 6곳은 최대 100만 원(2026년 12월 예산 소진으로 신규 접수 중단), 충북 군 지역 8곳은 단태아 최대 50만 원·다태아 최대 100만 원, 전북 출산취약지 7곳은 최대 70만 원, 천안은 천안사랑카드 50만 원(6개월 이상 거주, 임신 12주~출산 후 3개월 신청, 천안 관내만 1년 사용)이에요. 대전은 바우처 택시 월 2만 원(월 최대 4회)이 별도로 지원되어 현금·일시금 합계에 포함하지 않았어요. 부산 마마콜(월 4만 할인)·울산 바우처택시·경기 광주(다태임신 최대 50만) 등 그 외 시·군·구는 개별 조례를 보건소나 정부24(보조금24)에서 확인하세요."
+            "text": "아니요, 이 계산기는 전국 공통 국비만 합산합니다. 지자체마다 출생축하금·산후관리비·임산부 교통비가 크게 다르니 정부24(보조금24) 또는 주소지 보건소에서 확인하세요."
           }
         },
         {
@@ -278,7 +261,7 @@
       <h1>2027년 출생아 지원금, 우리 아이는 얼마 받을까요?</h1>
       <p class="lede">
         출산 예정 시기, 자녀 순위, 지역, 보육 방식, 단태·다태만 고르면
-        <strong>0~24개월 동안 받을 수 있는 핵심 지원금 합계</strong>를 바로 계산해 드려요.
+        <strong>0~24개월 동안 받을 수 있는 전국 공통(국비) 핵심 지원금 합계</strong>를 바로 계산해 드려요.
         2026년 12월 기준 2027년 개편안과 공식 안내를 반영했어요.
       </p>
       <ul class="chips">
@@ -331,33 +314,6 @@
         </div>
       </div>
 
-      <div class="calc-group">
-        <div class="calc-label" id="lbl-local">지자체 임산부 교통비 참고 <span class="opt-tag">선택 · 거주지 확인 필요</span></div>
-        <div class="local-picker" id="localPicker">
-          <button type="button" class="local-trigger" id="localTrigger" aria-expanded="false" aria-controls="localPanel">
-            <span class="local-trigger-main">
-              <span class="local-trigger-name" id="localTriggerName">선택 안 함 · 지역 선택하기</span>
-              <span class="local-trigger-summary" id="localTriggerSummary">0만 원</span>
-            </span>
-            <span class="local-trigger-arrow" id="localTriggerArrow" aria-hidden="true">▾</span>
-          </button>
-          <div class="local-panel" id="localPanel" inert>
-            <div class="local-panel-inner">
-              <div class="opt-row local-grid" role="group" aria-labelledby="lbl-local" data-group="local">
-                <button type="button" class="opt-btn is-active" data-value="none" aria-pressed="true"><span class="opt-name">선택 안 함</span><small data-local-short>0만 원 · 거주지 교통비 미포함</small></button>
-                <button type="button" class="opt-btn" data-value="seoul" aria-pressed="false"><span class="opt-name">서울특별시</span><small data-local-short>70만 원 · 양육+태아 합계 기준</small></button>
-                <button type="button" class="opt-btn" data-value="incheon" aria-pressed="false"><span class="opt-name">인천광역시</span><small data-local-short>50만 원 · 인천e음 포인트</small></button>
-                <button type="button" class="opt-btn" data-value="gyeonggi" aria-pressed="false"><span class="opt-name">경기 분만취약지 6곳</span><small data-local-short>최대 100만 원 · 접수 중단</small></button>
-                <button type="button" class="opt-btn" data-value="chungbuk" aria-pressed="false"><span class="opt-name">충북 군 지역 8곳</span><small data-local-short>50만 원 (단태아 50·다태아 100)</small></button>
-                <button type="button" class="opt-btn" data-value="jeonbuk" aria-pressed="false"><span class="opt-name">전북 출산취약지 7곳</span><small data-local-short>최대 70만 원</small></button>
-                <button type="button" class="opt-btn" data-value="cheonan" aria-pressed="false"><span class="opt-name">충남 천안시 (참고)</span><small data-local-short>50만 원 · 참고</small></button>
-                <button type="button" class="opt-btn" data-value="daejeon" aria-pressed="false"><span class="opt-name">대전광역시</span><small data-local-short>0만 원 · 바우처 택시 별도</small></button>
-                <button type="button" class="opt-btn wide2" data-value="other" aria-pressed="false"><span class="opt-name">그 외 시·군·구</span><small data-local-short>0만 원 · 보건소/정부24 확인</small></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
 
     <section class="calc-result" id="result" aria-live="polite" aria-label="계산 결과">
@@ -366,6 +322,12 @@
       <p class="result-summary" id="resultSummary">2027년 7월 이후 · 첫째 · 일반지역 · 0~1세 가정보육 · 단태아 기준</p>
       <p class="result-badge">참고용 추정치 · 공식 발표/복지로 확인 필요</p>
       <div class="result-note" id="resultNote" hidden></div>
+    </section>
+
+    <section class="local-info" aria-label="지자체 별도 지원금 안내">
+      <h2>우리 동네 추가 지원금은 따로 있어요</h2>
+      <p>이 계산기는 전국 공통(국비) 지원금만 정확히 합산했어요. 거주지별 출생축하금·산후조리비(산후관리비)·임산부 교통비는 시·군·구마다 다르므로 따로 챙기세요. (예: 서울 임산부 교통비 70~100만·아산 출생축하금+산후관리비 150만 등)</p>
+      <a href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener noreferrer">정부24 보조금24에서 확인 →</a>
     </section>
 
     <section class="card" id="breakdown">
@@ -392,7 +354,7 @@
         <li><strong>아동기본수당</strong>13세 생일 전월까지 매달 지급. 기본지역 월 20만 원, 우대지역 월 30만 원이며, <strong>절반은 현금(일반 10만·우대 15만), 절반은 지역사랑상품권 등</strong>으로 지급돼요(전액 현금 아님). 이 계산기는 출생 후 24개월분만 합계에 넣었어요.</li>
         <li><strong>0~1세 가정보육 가산</strong>0~1세 아이를 가정에서 돌보면 아동기본수당에 월 30만 원 현금을 더해요(24개월 기준 720만 원). 어린이집에 다니면 가산 대신 영유아보육료가 지원돼요.</li>
         <li><strong>국민행복카드 임신·출산 진료비</strong>단태아 100만 원, 다태아 기본 140만 원. 임신 20주 이상 유지·출산 시 태아당 100만 원까지 추가 지급되어 쌍둥이는 총 200만 원까지 받을 수 있어요.</li>
-        <li><strong>지자체 임산부 교통비 (참고)</strong>서울 70~100만 원(양육자녀 수+태아 수 합계 기준: 1명 70만·2명 80만·3명 이상 100만 — 첫째 단태 70만·첫째 쌍둥이 80만·둘째 단태 80만·둘째 쌍둥이 100만·셋째 이상 100만, 2026.3 조례 개정, 2026.7.1부터 주유소는 서울시 내 제한·대중교통·택시·철도 전국, 임신~출산 후 6개월 신청·출산 후 1년 사용·3개월 이상 거주), 인천 50만 원(인천e음 포인트, 6개월 이상 거주, 임신 12주~출산 후 90일 신청, 인천 출생등록 필수), 경기 분만취약지 6곳 최대 100만 원(2026.12 예산 소진으로 신규 접수 중단), 충북 군 지역 8곳 단태아 최대 50만·다태아 최대 100만 원, 전북 출산취약지 7곳 최대 70만 원, 천안 50만 원(천안사랑카드, 6개월 이상 거주, 임신 12주~출산 후 3개월 신청, 천안 관내만 1년 사용). 대전은 바우처 택시 월 2만 원(월 최대 4회) 별도 지원으로 현금 합계에 넣지 않았어요. 그 외 부산 마마콜(월 4만 할인)·울산 바우처택시·경기 광주(다태임신 최대 50만) 등은 개별 시·군·구 조례를 확인하세요. 거주 기간·신청 시기·사용처가 지자체마다 달라 <strong>거주지 확인이 필요해요.</strong></li>
+        <li><strong>전국 공통 기준 · 지자체 혜택 별도</strong>이 계산기는 중앙정부의 전국 공통(국비) 지원금만 합산했어요. 시·군·구마다 다른 출생축하금·산후조리비(산후관리비)·임산부 교통비 등 지자체 혜택은 정부24(보조금24) 또는 주소지 보건소에서 확인하세요.</li>
         <li><strong>계산에서 뺀 항목</strong>산후도우미(산모·신생아 건강관리), 기저귀·조제분유 바우처, 출산휴가·육아휴직 급여, 지자체 출산지원금, 세제 혜택은 소득·고용·지역 조건에 따라 달라 이 합계에 넣지 않았어요.</li>
       </ul>
     </section>
@@ -412,8 +374,8 @@
         <p>인구감소지역 등 정부가 정한 우대지역이 해당되며, 아이맞이지원금 +500만 원과 아동기본수당 월 +10만 원(월 30만 원, 절반 현금 15만·절반 지역사랑상품권 등)이 추가돼요. 실제 적용 지역은 복지로·정부24에서 확인하세요.</p>
       </div>
       <div class="faq-item">
-        <h3><span>Q.</span>지역별 임산부 교통비는 얼마나 되나요?</h3>
-        <p>2026년 12월 기준으로 서울은 양육자녀 수+태아 수 합계 기준 70~100만 원(1명 70만·2명 80만·3명 이상 100만 — 첫째 단태 70만, 첫째 쌍둥이 80만, 둘째 단태 80만, 둘째 쌍둥이 100만, 셋째 이상 100만; 바우처, 2026년 3월 조례 개정, 2026.7.1부터 주유소는 서울시 내 제한·대중교통·택시·철도 전국, 임신~출산 후 6개월 신청·출산 후 1년 사용·3개월 이상 거주), 인천 50만 원(인천e음 포인트·전기차 현금, 6개월 이상 거주, 임신 12주~출산 후 90일 신청, 인천 출생등록 필수), 경기 분만취약지 6곳은 최대 100만 원(2026년 12월 예산 소진으로 신규 접수 중단), 충북 군 지역 8곳은 단태아 최대 50만 원·다태아 최대 100만 원, 전북 출산취약지 7곳은 최대 70만 원, 천안은 천안사랑카드 50만 원(6개월 이상 거주, 임신 12주~출산 후 3개월 신청, 천안 관내만 1년 사용)이에요. 대전은 바우처 택시 월 2만 원(월 최대 4회)이 별도로 지원되어 현금·일시금 합계에 포함하지 않았어요. 부산 마마콜(월 4만 할인)·울산 바우처택시·경기 광주(다태임신 최대 50만) 등 그 외 시·군·구는 개별 조례를 보건소나 정부24(보조금24)에서 확인하세요.</p>
+        <h3><span>Q.</span>출생축하금·산후조리비·임산부 교통비 등 지자체 혜택도 포함되나요?</h3>
+        <p>아니요, 이 계산기는 전국 공통 국비만 합산합니다. 지자체마다 출생축하금·산후관리비·임산부 교통비가 크게 다르니 정부24(보조금24) 또는 주소지 보건소에서 확인하세요.</p>
       </div>
       <div class="faq-item">
         <h3><span>Q.</span>국민행복카드 임신·출산 진료비는 다태아도 같은가요?</h3>
@@ -474,7 +436,7 @@
   <script src="../guide/guide-nav.js"></script>
   <script>
     (function () {
-      var state = { birth: "h2", rank: "first", region: "general", care: "home", fetus: "single", local: "none" };
+      var state = { birth: "h2", rank: "first", region: "general", care: "home", fetus: "single" };
 
       var LABELS = {
         birth: { h1: "2027년 1~6월", h2: "2027년 7월 이후", old: "2026년 이전 참고" },
@@ -482,86 +444,6 @@
         region: { general: "일반지역", pref: "우대지역" },
         care: { home: "0~1세 가정보육", daycare: "어린이집 등원" },
         fetus: { single: "단태아", multi: "다태아" }
-      };
-
-      function seoulAmount(s) {
-        var total = (s.rank === "first" ? 0 : (s.rank === "second" ? 1 : 2)) + (s.fetus === "multi" ? 2 : 1);
-        return total <= 1 ? 70 : (total === 2 ? 80 : 100);
-      }
-
-      function chungbukAmount(s) {
-        return s.fetus === "multi" ? 100 : 50;
-      }
-
-      var LOCAL_TRIGGER = {
-        none: { name: "선택 안 함 · 지역 선택하기", summary: function () { return "0만 원"; } },
-        seoul: { name: "서울특별시", summary: function (s) { return man(seoulAmount(s)); } },
-        incheon: { name: "인천광역시", summary: function () { return "50만 원 · 인천e음 포인트"; } },
-        gyeonggi: { name: "경기 분만취약지 6곳", summary: function () { return "최대 100만 원 · 중단"; } },
-        chungbuk: { name: "충북 군 지역 8곳", summary: function (s) { return man(chungbukAmount(s)) + " (단태아 50·다태아 100)"; } },
-        jeonbuk: { name: "전북 출산취약지 7곳", summary: function () { return "최대 70만 원"; } },
-        cheonan: { name: "충남 천안시 (참고)", summary: function () { return "50만 원 · 참고"; } },
-        daejeon: { name: "대전광역시", summary: function () { return "바우처 택시 별도"; } },
-        other: { name: "그 외 시·군·구", summary: function () { return "0만 원 · 보건소/정부24 확인"; } }
-      };
-
-      var LOCAL_NOTE_BASE = "2026년 12월 기준 확인된 광역·대표 사업 참고치이며, 2027년 예산·조례에 따라 변동될 수 있음. 그 외 지역은 주소지 보건소 또는 정부24(보조금24) 확인.";
-
-      var LOCAL = {
-        none: {
-          short: function () { return "0만 원 · 거주지 교통비 미포함"; },
-          sub: function () { return "거주지 교통비 미포함"; },
-          amount: function () { return 0; },
-          note: ""
-        },
-        seoul: {
-          short: function (s) { return man(seoulAmount(s)) + " · 양육+태아 합계 기준"; },
-          sub: function (s) { return "바우처 " + man(seoulAmount(s)) + " · 양육자녀+태아 수 합계 기준 · 2026.7.1부터 주유소는 서울시 내 제한(대중교통·택시·철도 전국) · 임신~출산 후 6개월 신청 · 출산 후 1년 사용 · 3개월 이상 거주"; },
-          amount: seoulAmount,
-          note: ""
-        },
-        incheon: {
-          short: function () { return "50만 원 · 인천e음 포인트"; },
-          sub: function () { return "인천e음 포인트 50만 원(전기차 현금) · 6개월 이상 거주 · 임신 12주~출산 후 90일 신청 · 인천 출생등록 필수"; },
-          amount: function () { return 50; },
-          note: ""
-        },
-        gyeonggi: {
-          short: function () { return "최대 100만 원 · 접수 중단"; },
-          sub: function () { return "최대 100만 원 · 안성·포천·양평·여주·가평·연천 · 국민행복카드 포인트 · 참고: 2026.12 예산 소진으로 신규 접수 중단 상태, 2027년 재개 여부 확인 필요"; },
-          amount: function () { return 100; },
-          note: "경기 분만취약지 6곳은 2026.12 예산 소진으로 신규 접수 중단 상태이며, 2027년 재개 여부 확인 필요."
-        },
-        chungbuk: {
-          short: function (s) { return man(chungbukAmount(s)) + " (단태아 50·다태아 100)"; },
-          sub: function (s) { return "최대 " + man(chungbukAmount(s)) + " · 단태아 최대 50만·다태아 최대 100만 · 보은·옥천·영동·증평·진천·괴산·음성·단양 · 실비 지원(1회 최대 5만 원)"; },
-          amount: chungbukAmount,
-          note: ""
-        },
-        jeonbuk: {
-          short: function () { return "최대 70만 원"; },
-          sub: function () { return "최대 70만 원 · 완주·진안·무주·장수·임실·순창·부안 · 산전진찰 15회×4만 + 분만 10만 실비"; },
-          amount: function () { return 70; },
-          note: ""
-        },
-        cheonan: {
-          short: function () { return "50만 원 · 참고"; },
-          sub: function () { return "천안사랑카드 50만 원 · 6개월 이상 거주 · 임신 12주~출산 후 3개월 신청 · 천안 관내만 사용(1년)"; },
-          amount: function () { return 50; },
-          note: "천안은 거주 기간·신청 시기·사용처 조건이 있어요."
-        },
-        daejeon: {
-          short: function () { return "0만 원 · 바우처 택시 별도"; },
-          sub: function () { return "합계 0원 (별도 바우처) · 바우처 택시 월 2만 원(월 최대 4회) 별도 지원 · 현금/일시금 합계 미포함"; },
-          amount: function () { return 0; },
-          note: "대전은 바우처 택시 월 2만 원(월 최대 4회) 별도 지원으로 현금/일시금 합계에 포함하지 않음."
-        },
-        other: {
-          short: function () { return "0만 원 · 보건소/정부24 확인"; },
-          sub: function () { return "합계 0원 · 부산 마마콜(월 4만 할인)·울산 바우처택시·경기 광주(다태임신 최대 50만) 등 개별 시·군·구 조례는 보건소/정부24 확인"; },
-          amount: function () { return 0; },
-          note: "거주지 시·군·구 개별 조례는 보건소 또는 정부24(보조금24)에서 확인 필요."
-        }
       };
 
       function man(amount) {
@@ -642,14 +524,6 @@
           amount: s.fetus === "single" ? 100 : 140
         });
 
-        var loc = LOCAL[s.local];
-        rows.push({
-          title: "지자체 임산부 교통비 (참고)",
-          sub: loc.sub(s),
-          amount: loc.amount(s),
-          note: LOCAL_NOTE_BASE + (loc.note ? " " + loc.note : "")
-        });
-
         var total = rows.reduce(function (sum, r) { return sum + r.amount; }, 0);
         return { rows: rows, total: total, noteTitle: noteTitle, noteBody: noteBody };
       }
@@ -693,64 +567,9 @@
           tr.appendChild(th);
           tr.appendChild(td);
           body.appendChild(tr);
-          if (row.note) {
-            var ntr = document.createElement("tr");
-            ntr.className = "row-note";
-            var ntd = document.createElement("td");
-            ntd.colSpan = 2;
-            ntd.textContent = row.note;
-            ntr.appendChild(ntd);
-            body.appendChild(ntr);
-          }
         });
         document.getElementById("breakdownTotal").textContent = man(r.total);
-
-        var localBtns = document.querySelectorAll('.opt-row[data-group="local"] .opt-btn');
-        Array.prototype.forEach.call(localBtns, function (b) {
-          var val = b.getAttribute("data-value");
-          var subEl = b.querySelector("[data-local-short]");
-          if (subEl && LOCAL[val]) subEl.textContent = LOCAL[val].short(s);
-        });
-
-        var t = LOCAL_TRIGGER[s.local] || LOCAL_TRIGGER.none;
-        var triggerName = document.getElementById("localTriggerName");
-        var triggerSummary = document.getElementById("localTriggerSummary");
-        var triggerBtn = document.getElementById("localTrigger");
-        if (triggerName) triggerName.textContent = t.name;
-        if (triggerSummary) triggerSummary.textContent = t.summary(s);
-        if (triggerBtn) triggerBtn.classList.toggle("is-set", s.local !== "none");
       }
-
-      var picker = document.getElementById("localPicker");
-      var localTrigger = document.getElementById("localTrigger");
-      var localPanel = document.getElementById("localPanel");
-      var localArrow = document.getElementById("localTriggerArrow");
-
-      function setLocalOpen(open) {
-        if (!picker || !localTrigger || !localPanel) return;
-        picker.classList.toggle("is-open", open);
-        localTrigger.setAttribute("aria-expanded", open ? "true" : "false");
-        if (localArrow) localArrow.textContent = open ? "▴" : "▾";
-        if (open) localPanel.removeAttribute("inert");
-        else localPanel.setAttribute("inert", "");
-      }
-
-      if (localTrigger) {
-        localTrigger.addEventListener("click", function () {
-          setLocalOpen(!picker.classList.contains("is-open"));
-        });
-      }
-      if (localPanel) {
-        localPanel.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && picker.classList.contains("is-open")) {
-            setLocalOpen(false);
-            localTrigger.focus();
-          }
-        });
-      }
-      document.addEventListener("click", function (e) {
-        if (picker && picker.classList.contains("is-open") && !picker.contains(e.target)) setLocalOpen(false);
-      });
 
       var groups = document.querySelectorAll(".opt-row[data-group]");
       Array.prototype.forEach.call(groups, function (row) {
@@ -765,10 +584,6 @@
             b.setAttribute("aria-pressed", on ? "true" : "false");
           });
           render();
-          if (key === "local") {
-            setLocalOpen(false);
-            if (localTrigger) localTrigger.focus();
-          }
         });
       });
 
