@@ -541,7 +541,8 @@
         }
 
         document.getElementById("tableCaption").textContent =
-          LABELS.birth[s.birth] + " 출생아 · " + LABELS.rank[s.rank] + " · " + LABELS.region[s.region] + " · " + LABELS.fetus[s.fetus] + " 기준 (0~24개월)";
+          (s.birth === "old" ? "2026년 이전 출생아(개편 전 제도)" : LABELS.birth[s.birth] + " 출생아") + " · " +
+          LABELS.rank[s.rank] + " · " + LABELS.region[s.region] + " · " + LABELS.fetus[s.fetus] + " 기준 (0~24개월)";
 
         var body = document.getElementById("breakdownBody");
         body.innerHTML = "";
