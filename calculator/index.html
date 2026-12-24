@@ -72,6 +72,29 @@
     .opt-row.local-grid .opt-btn .opt-name { display: block; }
     .opt-row.local-grid .opt-btn.wide2 { grid-column: 1 / -1; }
 
+    .local-picker { position: relative; }
+    .local-trigger {
+      appearance: none; font: inherit; text-align: left; cursor: pointer;
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      min-height: 56px; padding: 10px 14px;
+      border-radius: 16px; border: 1px solid var(--border); background: #fff; color: var(--text);
+      transition: border-color 120ms ease-out, background 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .local-trigger:hover { border-color: var(--key); }
+    .local-trigger:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .local-trigger.is-set { background: var(--accent-soft); border-color: var(--key); box-shadow: 0 0 0 1px var(--key) inset; }
+    .local-trigger-main { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+    .local-trigger-name { font-size: 14px; font-weight: 800; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .local-trigger-summary { font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--quiet); }
+    .local-trigger.is-set .local-trigger-name { color: var(--key); }
+    .local-trigger.is-set .local-trigger-summary { color: #B4475A; }
+    .local-trigger-arrow { flex: 0 0 auto; font-size: 14px; line-height: 1; color: var(--quiet); }
+    .local-trigger.is-set .local-trigger-arrow { color: var(--key); }
+    .local-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 220ms ease, visibility 0s linear 220ms; }
+    .local-picker.is-open .local-panel { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 220ms ease, visibility 0s linear 0s; }
+    .local-panel-inner { overflow: hidden; }
+    .local-panel .opt-row.local-grid { padding-top: 7px; }
+
     .calc-table tr.row-note td { background: #FFFDF8; color: #6B7280; font-size: 11.5px; font-weight: 600; line-height: 1.6; padding: 8px 12px; white-space: normal; text-align: left; }
 
     .calc-result {
@@ -310,16 +333,29 @@
 
       <div class="calc-group">
         <div class="calc-label" id="lbl-local">지자체 임산부 교통비 참고 <span class="opt-tag">선택 · 거주지 확인 필요</span></div>
-        <div class="opt-row local-grid" role="group" aria-labelledby="lbl-local" data-group="local">
-          <button type="button" class="opt-btn is-active" data-value="none" aria-pressed="true"><span class="opt-name">선택 안 함</span><small data-local-short>0만 원 · 거주지 교통비 미포함</small></button>
-          <button type="button" class="opt-btn" data-value="seoul" aria-pressed="false"><span class="opt-name">서울특별시</span><small data-local-short>70만 원 (첫째 70·둘째 80·셋째 100)</small></button>
-          <button type="button" class="opt-btn" data-value="incheon" aria-pressed="false"><span class="opt-name">인천광역시</span><small data-local-short>50만 원 · 인천e음 포인트</small></button>
-          <button type="button" class="opt-btn" data-value="gyeonggi" aria-pressed="false"><span class="opt-name">경기 분만취약지 6곳</span><small data-local-short>최대 100만 원 · 접수 중단</small></button>
-          <button type="button" class="opt-btn" data-value="chungbuk" aria-pressed="false"><span class="opt-name">충북 군 지역 8곳</span><small data-local-short>50만 원 (단태아 50·다태아 100)</small></button>
-          <button type="button" class="opt-btn" data-value="jeonbuk" aria-pressed="false"><span class="opt-name">전북 출산취약지 7곳</span><small data-local-short>최대 70만 원</small></button>
-          <button type="button" class="opt-btn" data-value="cheonan" aria-pressed="false"><span class="opt-name">충남 천안시 (참고)</span><small data-local-short>50만 원 · 참고</small></button>
-          <button type="button" class="opt-btn" data-value="daejeon" aria-pressed="false"><span class="opt-name">대전광역시</span><small data-local-short>0만 원 · 바우처 택시 별도</small></button>
-          <button type="button" class="opt-btn wide2" data-value="other" aria-pressed="false"><span class="opt-name">그 외 시·군·구</span><small data-local-short>0만 원 · 보건소/정부24 확인</small></button>
+        <div class="local-picker" id="localPicker">
+          <button type="button" class="local-trigger" id="localTrigger" aria-expanded="false" aria-controls="localPanel">
+            <span class="local-trigger-main">
+              <span class="local-trigger-name" id="localTriggerName">선택 안 함 · 지역 선택하기</span>
+              <span class="local-trigger-summary" id="localTriggerSummary">0만 원</span>
+            </span>
+            <span class="local-trigger-arrow" id="localTriggerArrow" aria-hidden="true">▾</span>
+          </button>
+          <div class="local-panel" id="localPanel" inert>
+            <div class="local-panel-inner">
+              <div class="opt-row local-grid" role="group" aria-labelledby="lbl-local" data-group="local">
+                <button type="button" class="opt-btn is-active" data-value="none" aria-pressed="true"><span class="opt-name">선택 안 함</span><small data-local-short>0만 원 · 거주지 교통비 미포함</small></button>
+                <button type="button" class="opt-btn" data-value="seoul" aria-pressed="false"><span class="opt-name">서울특별시</span><small data-local-short>70만 원 (첫째 70·둘째 80·셋째 100)</small></button>
+                <button type="button" class="opt-btn" data-value="incheon" aria-pressed="false"><span class="opt-name">인천광역시</span><small data-local-short>50만 원 · 인천e음 포인트</small></button>
+                <button type="button" class="opt-btn" data-value="gyeonggi" aria-pressed="false"><span class="opt-name">경기 분만취약지 6곳</span><small data-local-short>최대 100만 원 · 접수 중단</small></button>
+                <button type="button" class="opt-btn" data-value="chungbuk" aria-pressed="false"><span class="opt-name">충북 군 지역 8곳</span><small data-local-short>50만 원 (단태아 50·다태아 100)</small></button>
+                <button type="button" class="opt-btn" data-value="jeonbuk" aria-pressed="false"><span class="opt-name">전북 출산취약지 7곳</span><small data-local-short>최대 70만 원</small></button>
+                <button type="button" class="opt-btn" data-value="cheonan" aria-pressed="false"><span class="opt-name">충남 천안시 (참고)</span><small data-local-short>50만 원 · 참고</small></button>
+                <button type="button" class="opt-btn" data-value="daejeon" aria-pressed="false"><span class="opt-name">대전광역시</span><small data-local-short>0만 원 · 바우처 택시 별도</small></button>
+                <button type="button" class="opt-btn wide2" data-value="other" aria-pressed="false"><span class="opt-name">그 외 시·군·구</span><small data-local-short>0만 원 · 보건소/정부24 확인</small></button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -455,6 +491,18 @@
       function chungbukAmount(s) {
         return s.fetus === "multi" ? 100 : 50;
       }
+
+      var LOCAL_TRIGGER = {
+        none: { name: "선택 안 함 · 지역 선택하기", summary: function () { return "0만 원"; } },
+        seoul: { name: "서울특별시", summary: function (s) { return man(seoulAmount(s)); } },
+        incheon: { name: "인천광역시", summary: function () { return "50만 원 · 인천e음 포인트"; } },
+        gyeonggi: { name: "경기 분만취약지 6곳", summary: function () { return "최대 100만 원 · 중단"; } },
+        chungbuk: { name: "충북 군 지역 8곳", summary: function (s) { return man(chungbukAmount(s)) + " (단태아 50·다태아 100)"; } },
+        jeonbuk: { name: "전북 출산취약지 7곳", summary: function () { return "최대 70만 원"; } },
+        cheonan: { name: "충남 천안시 (참고)", summary: function () { return "50만 원 · 참고"; } },
+        daejeon: { name: "대전광역시", summary: function () { return "바우처 택시 별도"; } },
+        other: { name: "그 외 시·군·구", summary: function () { return "0만 원 · 보건소/정부24 확인"; } }
+      };
 
       var LOCAL_NOTE_BASE = "2026년 12월 기준 확인된 광역·대표 사업 참고치이며, 2027년 예산·조례에 따라 변동될 수 있음. 그 외 지역은 주소지 보건소 또는 정부24(보조금24) 확인.";
 
@@ -662,7 +710,46 @@
           var subEl = b.querySelector("[data-local-short]");
           if (subEl && LOCAL[val]) subEl.textContent = LOCAL[val].short(s);
         });
+
+        var t = LOCAL_TRIGGER[s.local] || LOCAL_TRIGGER.none;
+        var triggerName = document.getElementById("localTriggerName");
+        var triggerSummary = document.getElementById("localTriggerSummary");
+        var triggerBtn = document.getElementById("localTrigger");
+        if (triggerName) triggerName.textContent = t.name;
+        if (triggerSummary) triggerSummary.textContent = t.summary(s);
+        if (triggerBtn) triggerBtn.classList.toggle("is-set", s.local !== "none");
       }
+
+      var picker = document.getElementById("localPicker");
+      var localTrigger = document.getElementById("localTrigger");
+      var localPanel = document.getElementById("localPanel");
+      var localArrow = document.getElementById("localTriggerArrow");
+
+      function setLocalOpen(open) {
+        if (!picker || !localTrigger || !localPanel) return;
+        picker.classList.toggle("is-open", open);
+        localTrigger.setAttribute("aria-expanded", open ? "true" : "false");
+        if (localArrow) localArrow.textContent = open ? "▴" : "▾";
+        if (open) localPanel.removeAttribute("inert");
+        else localPanel.setAttribute("inert", "");
+      }
+
+      if (localTrigger) {
+        localTrigger.addEventListener("click", function () {
+          setLocalOpen(!picker.classList.contains("is-open"));
+        });
+      }
+      if (localPanel) {
+        localPanel.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && picker.classList.contains("is-open")) {
+            setLocalOpen(false);
+            localTrigger.focus();
+          }
+        });
+      }
+      document.addEventListener("click", function (e) {
+        if (picker && picker.classList.contains("is-open") && !picker.contains(e.target)) setLocalOpen(false);
+      });
 
       var groups = document.querySelectorAll(".opt-row[data-group]");
       Array.prototype.forEach.call(groups, function (row) {
@@ -677,6 +764,10 @@
             b.setAttribute("aria-pressed", on ? "true" : "false");
           });
           render();
+          if (key === "local") {
+            setLocalOpen(false);
+            if (localTrigger) localTrigger.focus();
+          }
         });
       });
 
