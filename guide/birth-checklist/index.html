@@ -148,6 +148,16 @@
         <li>32~35주 신생아 옷</li>
         <li>34~36주 출산가방</li>
       </ul>
+      <div class="guide-progress" id="guideProgress">
+        <div class="guide-progress-head">
+          <strong id="guideProgressLabel">출산준비물 체크 진행률</strong>
+          <span class="guide-progress-count" id="guideProgressCount" aria-live="polite">0 / 28 완료</span>
+        </div>
+        <div class="guide-progress-track" id="guideProgressTrack" role="progressbar" aria-labelledby="guideProgressLabel" aria-valuemin="0" aria-valuemax="28" aria-valuenow="0">
+          <div class="guide-progress-fill" id="guideProgressFill"></div>
+        </div>
+        <p class="guide-progress-note">체크한 내용은 이 브라우저에 저장되고 콩닥체크 출산준비 탭과 이어져요. 출산예정일·체크 상태는 서버로 보내지 않아요.</p>
+      </div>
     </header>
 
     <nav class="toc" aria-label="이 글의 목차">
@@ -171,10 +181,28 @@
       </p>
 
       <h3>STEP 1 · 대형 용품 (임신 20~32주)</h3>
-      <ul class="checklist">
-        <li><b>신생아 카시트</b><span>퇴원 당일부터 사용 · 차량 뒷좌석에 설치. 바구니형 또는 회전형 모두 가능하지만 12개월 미만·10kg 이하 아기는 뒤보기로</span></li>
-        <li><b>아기 침대와 단단한 매트리스</b><span>바 간격 50~95mm, 매트리스와 옆면 간격 20mm 이하인지 확인</span></li>
-        <li><b>유모차</b><span>접이식·휴대용 등 용도에 맞게 · 6개월 이후 사용하는 경우가 많아 늦게 결정해도 OK</span></li>
+      <ul class="checklist checklist-checkable">
+        <li class="check-item" data-check-key="pr_g1">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-g1" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>신생아 카시트</b><span class="check-desc">퇴원 당일부터 사용 · 차량 뒷좌석에 설치. 바구니형 또는 회전형 모두 가능하지만 12개월 미만·10kg 이하 아기는 뒤보기로</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_g3">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-g3" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>아기 침대와 단단한 매트리스</b><span class="check-desc">바 간격 50~95mm, 매트리스와 옆면 간격 20mm 이하인지 확인</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_g2">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-g2" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>유모차</b><span class="check-desc">접이식·휴대용 등 용도에 맞게 · 6개월 이후 사용하는 경우가 많아 늦게 결정해도 OK</span></span>
+          </label>
+        </li>
       </ul>
 
       <div class="aff-list">
@@ -201,13 +229,49 @@
       </div>
 
       <h3>STEP 2 · 수유·맘마존·목욕·위생 (임신 28~34주)</h3>
-      <ul class="checklist">
-        <li><b>젖병·젖꼭지</b><span>끓는 물 소독이 가능하고 표면이 매끄러운 것. 모유 수유여도 2~3개는 준비, 분유면 7~8개</span></li>
-        <li><b>젖병 소독기·건조대·젖병 브러시</b><span>소독 방식(전기증기·열탕·자외선) 취향대로</span></li>
-        <li><b>수유쿠션·수유브라·수유패드</b><span>수유 계획에 따라 준비</span></li>
-        <li><b>아기 욕조·목욕타월·아기 세정제·로션</b><span>신생아용 순한 제품으로</span></li>
-        <li><b>기저귀 교환대(매트)·방수요·기저귀 휴지통</b><span>아기 침대 옆이나 손이 닿는 곳에 배치</span></li>
-        <li><b>아기 세탁세제·섬유유연제</b><span>출생 전 신생아 옷·손수건을 미리 세탁해 둘 때 필요</span></li>
+      <ul class="checklist checklist-checkable">
+        <li class="check-item" data-check-key="pr_f1">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-f1" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>젖병·젖꼭지</b><span class="check-desc">끓는 물 소독이 가능하고 표면이 매끄러운 것. 모유 수유여도 2~3개는 준비, 분유면 7~8개</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_f2">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-f2" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>젖병 소독기·건조대·젖병 브러시</b><span class="check-desc">소독 방식(전기증기·열탕·자외선) 취향대로</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_f6">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-f6" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>수유쿠션·수유브라·수유패드</b><span class="check-desc">수유 계획에 따라 준비</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_f3">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-f3" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>아기 욕조·목욕타월·아기 세정제·로션</b><span class="check-desc">신생아용 순한 제품으로</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_f7">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-f7" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>기저귀 교환대(매트)·방수요·기저귀 휴지통</b><span class="check-desc">아기 침대 옆이나 손이 닿는 곳에 배치</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_c3">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-c3" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>아기 세탁세제·섬유유연제</b><span class="check-desc">출생 전 신생아 옷·손수건을 미리 세탁해 둘 때 필요</span></span>
+          </label>
+        </li>
       </ul>
 
       <div class="aff-list">
@@ -232,13 +296,49 @@
       </div>
 
       <h3>STEP 3 · 신생아 의류·손수건 (임신 32~35주)</h3>
-      <ul class="checklist">
-        <li><b>배냇저고리 3~4벌</b><span>순면, 라벨·봉제선이 바깥쪽이거나 없는 것</span></li>
-        <li><b>속내의(우주복) 2~3벌</b><span>아래위 분리형 또는 똑딱단추 일체형</span></li>
-        <li><b>속싸개 2장, 겉싸개 1장</b><span>실내는 속싸개, 외출은 겉싸개</span></li>
-        <li><b>손싸개·발싸개·양말·모자</b><span>신생아는 얼굴을 긁지 않게 손싸개를 자주 사용</span></li>
-        <li><b>가제 손수건 여러 장</b><span>수유·목욕·땀 닦기 등 다용도</span></li>
-        <li><b>기저귀 신생아용 1~2팩, 물티슈, 체온계</b><span>금방 다음 사이즈로 넘어가니 처음부터 많이 사지 않기</span></li>
+      <ul class="checklist checklist-checkable">
+        <li class="check-item" data-check-key="pr_c1">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-c1" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>배냇저고리 3~4벌</b><span class="check-desc">순면, 라벨·봉제선이 바깥쪽이거나 없는 것</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_c4">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-c4" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>속내의(우주복) 2~3벌</b><span class="check-desc">아래위 분리형 또는 똑딱단추 일체형</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_c5">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-c5" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>속싸개 2장, 겉싸개 1장</b><span class="check-desc">실내는 속싸개, 외출은 겉싸개</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_c6">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-c6" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>손싸개·발싸개·양말·모자</b><span class="check-desc">신생아는 얼굴을 긁지 않게 손싸개를 자주 사용</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_c2">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-c2" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>가제 손수건 여러 장</b><span class="check-desc">수유·목욕·땀 닦기 등 다용도</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_f4">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-f4" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>기저귀 신생아용 1~2팩, 물티슈, 체온계</b><span class="check-desc">금방 다음 사이즈로 넘어가니 처음부터 많이 사지 않기</span></span>
+          </label>
+        </li>
       </ul>
 
       <div class="aff-list">
@@ -273,32 +373,110 @@
       </p>
 
       <h3>서류 · 필수</h3>
-      <ul class="checklist">
-        <li><b>신분증(산모·보호자), 산모수첩</b><span>입원 수속·출생증명서 발급에 필요</span></li>
-        <li><b>국민행복카드·카드, 휴대폰과 긴 충전 케이블·보조배터리</b><span>출산 후 첫만남이용권·지원금 신청에도 사용</span></li>
-        <li><b>건강보험증·검사 결과지(있다면)</b><span>병원에서 요구하는 경우</span></li>
+      <ul class="checklist checklist-checkable">
+        <li class="check-item" data-check-key="pr_b1">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b1" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>신분증(산모·보호자), 산모수첩</b><span class="check-desc">입원 수속·출생증명서 발급에 필요</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b5">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b5" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>국민행복카드·카드, 휴대폰과 긴 충전 케이블·보조배터리</b><span class="check-desc">출산 후 첫만남이용권·지원금 신청에도 사용</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b6">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b6" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>건강보험증·검사 결과지(있다면)</b><span class="check-desc">병원에서 요구하는 경우</span></span>
+          </label>
+        </li>
       </ul>
 
       <h3>산모용</h3>
-      <ul class="checklist">
-        <li><b>편한 옷(앞트임 수유복 등) 2~3벌, 가디건</b><span>여름이라도 얇은 가디건·보온용 내의를 챙기면 좋습니다</span></li>
-        <li><b>수면양말·목이 긴 양말, 실내화·슬리퍼</b><span>산후 몸이 차가워지기 쉬움</span></li>
-        <li><b>수유브라·수유패드, 산모팬티</b><span>산모패드와 환자복은 병원에서 주는 경우가 많으니 확인</span></li>
-        <li><b>수건, 세면도구, 얇은 담요, 보온병·빨대컵</b><span>수건은 온찜질·유방 마사지에도 유용</span></li>
-        <li><b>회음부 방석(자연분만), 복대(제왕절개)</b><span>분만 방법에 따라 준비 · 병원 제공 여부 확인</span></li>
-        <li><b>간식, 립밤·머리끈, 퇴원할 때 입을 편한 옷</b><span>진통·수유 중에 작게 도움이 됩니다</span></li>
+      <ul class="checklist checklist-checkable">
+        <li class="check-item" data-check-key="pr_b7">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b7" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>편한 옷(앞트임 수유복 등) 2~3벌, 가디건</b><span class="check-desc">여름이라도 얇은 가디건·보온용 내의를 챙기면 좋습니다</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b8">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b8" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>수면양말·목이 긴 양말, 실내화·슬리퍼</b><span class="check-desc">산후 몸이 차가워지기 쉬움</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b2">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b2" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>수유브라·수유패드, 산모팬티</b><span class="check-desc">산모패드와 환자복은 병원에서 주는 경우가 많으니 확인</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b3">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b3" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>수건, 세면도구, 얇은 담요, 보온병·빨대컵</b><span class="check-desc">수건은 온찜질·유방 마사지에도 유용</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b9">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b9" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>회음부 방석(자연분만), 복대(제왕절개)</b><span class="check-desc">분만 방법에 따라 준비 · 병원 제공 여부 확인</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b10">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b10" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>간식, 립밤·머리끈, 퇴원할 때 입을 편한 옷</b><span class="check-desc">진통·수유 중에 작게 도움이 됩니다</span></span>
+          </label>
+        </li>
       </ul>
 
       <h3>아기 퇴원용</h3>
-      <ul class="checklist">
-        <li><b>배냇저고리, 속싸개, 겉싸개, 모자·양말</b><span>퇴원할 때 입힐 한 벌은 따로 챙겨 두세요</span></li>
-        <li><b>기저귀·물티슈·수건(병원에서 주는지 확인)</b><span>신생아용 1단계 소량</span></li>
-        <li><b>신생아 카시트</b><span>차로 퇴원한다면 필수 · 미리 차에 설치 연습</span></li>
+      <ul class="checklist checklist-checkable">
+        <li class="check-item" data-check-key="pr_b4">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b4" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>배냇저고리, 속싸개, 겉싸개, 모자·양말</b><span class="check-desc">퇴원할 때 입힐 한 벌은 따로 챙겨 두세요</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b11">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b11" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>기저귀·물티슈·수건(병원에서 주는지 확인)</b><span class="check-desc">신생아용 1단계 소량</span></span>
+          </label>
+        </li>
+        <li class="check-item" data-check-key="pr_b12">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b12" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>신생아 카시트</b><span class="check-desc">차로 퇴원한다면 필수 · 미리 차에 설치 연습</span></span>
+          </label>
+        </li>
       </ul>
 
       <h3>보호자용</h3>
-      <ul class="checklist">
-        <li><b>여벌 옷, 세면도구, 슬리퍼, 충전기·보조배터리, 간식</b><span>병원에서 함께 지내는 경우가 많습니다</span></li>
+      <ul class="checklist checklist-checkable">
+        <li class="check-item" data-check-key="pr_b13">
+          <label class="check-label">
+            <input type="checkbox" class="check-input" id="check-pr-b13" />
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text"><b>여벌 옷, 세면도구, 슬리퍼, 충전기·보조배터리, 간식</b><span class="check-desc">병원에서 함께 지내는 경우가 많습니다</span></span>
+          </label>
+        </li>
       </ul>
 
       <div class="note">
@@ -456,6 +634,270 @@
         user_mode: (window.__momcheckFamily ? "family" : "public"),
         content_group: "guide"
       });
+    })();
+  </script>
+  <script>
+    /* 출산준비물 가이드 체크박스 — 메인 앱과 같은 localStorage(chk_<id> = "1"/"0")를 읽고 씁니다.
+       · 가이드 ↔ 메인 출산준비 탭 양방향 연동, 새로고침 유지
+       · ?family=1 에서도 메인 앱과 같이 체크를 바꿀 수 있음
+       · #s= 배우자 공유 링크: 메인 앱과 같은 불러오기/무시 배너, 같은 출산예정일·체크 ID 스냅샷
+       · GA4 checklist_toggle: article_slug·item_key·checked 만 전송(개인정보 없음, ?notrack=1 제외) */
+    (function () {
+      var ARTICLE_SLUG = "birth-checklist";
+      var KEY_PREFIX = "chk_";
+      var DUE_KEY = "due_date_v1";
+      var DUE_CONFIRMED_KEY = "due_user_set_v1";
+      /* 메인 앱 SHARE_CHECK_KEYS(pregnancy·tests·nutrients·prep) + 가이드 전용 키 */
+      var SHARE_ITEM_IDS = [
+        "p_e1",
+        "p_e2",
+        "p_e3",
+        "p_e4",
+        "p_e5",
+        "p_m1",
+        "p_m2",
+        "p_m3",
+        "p_m4",
+        "p_l6",
+        "p_l1",
+        "p_l2",
+        "p_l3",
+        "p_l4",
+        "p_l5",
+        "p_l7",
+        "p_l8",
+        "p_x1",
+        "p_x2",
+        "p_x3",
+        "p_x4",
+        "p_x5",
+        "p_x6",
+        "p_x7",
+        "t_1",
+        "t_2",
+        "t_3",
+        "t_4",
+        "t_5",
+        "t_6",
+        "t_7",
+        "t_8",
+        "t_9",
+        "t_10",
+        "t_11",
+        "n_1",
+        "n_2",
+        "n_3",
+        "n_8",
+        "n_4",
+        "n_5",
+        "n_9",
+        "n_6",
+        "n_7",
+        "pr_g1",
+        "pr_g2",
+        "pr_g3",
+        "pr_g4",
+        "pr_f1",
+        "pr_f2",
+        "pr_f3",
+        "pr_f4",
+        "pr_f5",
+        "pr_c1",
+        "pr_c2",
+        "pr_c3",
+        "pr_b1",
+        "pr_b2",
+        "pr_b3",
+        "pr_b4",
+        "pr_a1",
+        "pr_f6",
+        "pr_f7",
+        "pr_c4",
+        "pr_c5",
+        "pr_c6",
+        "pr_b5",
+        "pr_b6",
+        "pr_b7",
+        "pr_b8",
+        "pr_b9",
+        "pr_b10",
+        "pr_b11",
+        "pr_b12",
+        "pr_b13"
+      ];
+      var SHARE_ID_SET = {};
+      SHARE_ITEM_IDS.forEach(function (id) { SHARE_ID_SET[id] = true; });
+
+      var items = Array.prototype.slice.call(document.querySelectorAll(".check-item[data-check-key]"));
+
+      function isStoredChecked(key) {
+        try { return localStorage.getItem(KEY_PREFIX + key) === "1"; } catch (e) { return false; }
+      }
+      function setStoredChecked(key, done) {
+        try { localStorage.setItem(KEY_PREFIX + key, done ? "1" : "0"); } catch (e) {}
+      }
+
+      function syncItem(li) {
+        var key = li.getAttribute("data-check-key");
+        var input = li.querySelector('input[type="checkbox"]');
+        var done = isStoredChecked(key);
+        if (input) input.checked = done;
+        li.classList.toggle("is-checked", done);
+      }
+
+      function updateProgress() {
+        var total = items.length;
+        var done = 0;
+        items.forEach(function (li) { if (li.classList.contains("is-checked")) done++; });
+        var pct = total ? Math.round((done / total) * 100) : 0;
+        var countEl = document.getElementById("guideProgressCount");
+        var fillEl = document.getElementById("guideProgressFill");
+        var trackEl = document.getElementById("guideProgressTrack");
+        if (countEl) countEl.textContent = done + " / " + total + " 완료";
+        if (fillEl) fillEl.style.width = pct + "%";
+        if (trackEl) trackEl.setAttribute("aria-valuenow", String(done));
+      }
+
+      function renderAll() {
+        items.forEach(syncItem);
+        updateProgress();
+      }
+
+      function trackToggle(key, done) {
+        if (window["ga-disable-G-THHZSNQVGW"] === true) return;
+        if (typeof window.gtag !== "function") return;
+        window.gtag("event", "checklist_toggle", {
+          article_slug: ARTICLE_SLUG,
+          item_key: key,
+          checked: done
+        });
+      }
+
+      items.forEach(function (li) {
+        var input = li.querySelector('input[type="checkbox"]');
+        if (!input) return;
+        input.addEventListener("change", function () {
+          var key = li.getAttribute("data-check-key");
+          var done = input.checked;
+          setStoredChecked(key, done);
+          renderAll();
+          trackToggle(key, done);
+        });
+      });
+
+      window.addEventListener("storage", function (e) {
+        if (e.key === null || e.key.indexOf(KEY_PREFIX) === 0) renderAll();
+      });
+      window.addEventListener("pageshow", function (e) { if (e.persisted) renderAll(); });
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) renderAll(); });
+
+      /* ---- 배우자 공유 링크(#s=) 받기: 메인 앱 setupShareReceive 와 같은 동작 ---- */
+      function b64urlDecode(text) {
+        var norm = text.replace(/-/g, "+").replace(/_/g, "/");
+        var pad = norm + "=".repeat((4 - (norm.length % 4)) % 4);
+        var bin = atob(pad);
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new TextDecoder().decode(bytes);
+      }
+
+      function parseShareHash() {
+        var hash = window.location.hash || "";
+        var m = hash.match(/^#s=([A-Za-z0-9_-]+)$/);
+        if (!m) return null;
+        var obj;
+        try { obj = JSON.parse(b64urlDecode(m[1])); } catch (e) { return null; }
+        if (!obj || typeof obj !== "object") return null;
+        var d = typeof obj.d === "string" ? obj.d : "";
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
+        var y = parseInt(d.slice(0, 4), 10);
+        var mo = parseInt(d.slice(5, 7), 10);
+        var da = parseInt(d.slice(8, 10), 10);
+        var dt = new Date(d + "T00:00:00");
+        if (isNaN(dt.getTime()) || y < 2000 || y > 2100 || dt.getMonth() + 1 !== mo || dt.getDate() !== da) return null;
+        var rawC = Array.isArray(obj.c) ? obj.c : [];
+        var c = [];
+        new Set(rawC).forEach(function (id) {
+          if (typeof id === "string" && SHARE_ID_SET[id] && c.indexOf(id) === -1) c.push(id);
+        });
+        return { d: d, c: c };
+      }
+
+      function stripShareHash() {
+        try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+      }
+
+      function setupShareReceive() {
+        if (document.getElementById("shareRecvBanner")) return;
+        var shared = parseShareHash();
+        if (!shared) return;
+        var wrap = document.querySelector(".wrap");
+        if (!wrap) return;
+
+        var banner = document.createElement("div");
+        banner.className = "share-recv-banner";
+        banner.id = "shareRecvBanner";
+        banner.setAttribute("role", "region");
+        banner.setAttribute("aria-label", "공유받은 체크리스트");
+
+        var title = document.createElement("div");
+        title.className = "share-recv-title";
+        title.textContent = "🔗 공유받은 체크리스트가 있어요";
+
+        var meta = document.createElement("div");
+        meta.className = "share-recv-meta";
+        meta.textContent = "예정일 " + shared.d + " · 체크 " + shared.c.length + "개 · 불러오면 지금 내 체크 내역이 이 내용으로 바뀌어요.";
+
+        var actions = document.createElement("div");
+        actions.className = "share-recv-actions";
+
+        var loadBtn = document.createElement("button");
+        loadBtn.type = "button";
+        loadBtn.className = "share-recv-btn share-recv-load";
+        loadBtn.id = "shareRecvLoadBtn";
+        loadBtn.textContent = "불러오기";
+
+        var ignoreBtn = document.createElement("button");
+        ignoreBtn.type = "button";
+        ignoreBtn.className = "share-recv-btn share-recv-ignore";
+        ignoreBtn.id = "shareRecvIgnoreBtn";
+        ignoreBtn.textContent = "무시";
+
+        actions.appendChild(loadBtn);
+        actions.appendChild(ignoreBtn);
+        banner.appendChild(title);
+        banner.appendChild(meta);
+        banner.appendChild(actions);
+        wrap.insertBefore(banner, wrap.firstChild);
+
+        loadBtn.addEventListener("click", function () {
+          try {
+            localStorage.setItem(DUE_KEY, shared.d);
+            localStorage.setItem(DUE_CONFIRMED_KEY, "1");
+            SHARE_ITEM_IDS.forEach(function (id) {
+              localStorage.setItem(KEY_PREFIX + id, shared.c.indexOf(id) !== -1 ? "1" : "0");
+            });
+          } catch (e) {}
+          stripShareHash();
+          renderAll();
+          if (window["ga-disable-G-THHZSNQVGW"] !== true && typeof window.gtag === "function") {
+            window.gtag("event", "share_checklist_load", { user_mode: window.__momcheckFamily ? "family" : "public" });
+          }
+          title.textContent = "✓ 공유받은 체크리스트를 불러왔어요";
+          meta.textContent = "예정일 " + shared.d + " · 체크 " + shared.c.length + "개가 내 체크리스트에 반영됐어요.";
+          actions.remove();
+          setTimeout(function () { banner.remove(); }, 2200);
+        });
+
+        ignoreBtn.addEventListener("click", function () {
+          stripShareHash();
+          banner.remove();
+        });
+      }
+
+      renderAll();
+      setupShareReceive();
+      window.addEventListener("hashchange", setupShareReceive);
     })();
   </script>
 </body>
