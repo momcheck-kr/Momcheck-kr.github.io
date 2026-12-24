@@ -496,8 +496,133 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quick-links strong { display: block; font-size: 14px; font-weight: 800; color: var(--key); line-height: 1.45; }
 .quick-links span { display: block; font-size: 12px; color: var(--quiet); line-height: 1.55; margin-top: 2px; }
 
+/* 쿠팡 파트너스 대가성 고지 · 상품 카드 (가이드·계산기 공통) */
+p.aff-notice {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #FFF4F6;
+  border: 1px solid #F0C2CE;
+  color: #3D2028;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+p.aff-lead {
+  margin: 0 0 10px;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #374151;
+  word-break: keep-all;
+}
+.aff-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 12px 0 4px;
+}
+.aff-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 184px;
+  padding: 15px 15px 14px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #FFF9FA 0%, #FFFFFF 100%);
+  border: 1px solid #EED5D9;
+}
+.aff-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.aff-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--key);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 9px;
+  line-height: 1.4;
+}
+.aff-icon { font-size: 20px; line-height: 1; flex-shrink: 0; }
+p.aff-title {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  word-break: keep-all;
+}
+p.aff-criteria {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #374151;
+  word-break: keep-all;
+}
+p.aff-caution {
+  margin: 0 0 10px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--amber-bg);
+  border: 1px solid var(--amber-line);
+  color: #7A4512;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.aff-card .aff-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  margin-top: auto;
+  padding: 10px 14px;
+  border-radius: 13px;
+  background: var(--key);
+  color: var(--on-key);
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  word-break: keep-all;
+}
+.aff-card .aff-btn:hover { background: #C94E62; }
+.aff-card .aff-btn:active { transform: translateY(1px); }
+.aff-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 10px 16px;
+  border-radius: 13px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(216, 91, 110, 0.22);
+  color: var(--key);
+  font-size: 14.5px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.aff-more:hover { border-color: var(--key); }
+
+/* 가족용 안전 모드: 제휴 상품 카드·수수료 고지 숨김 */
+html.is-family .aff-card,
+html.is-family .aff-notice,
+html.is-family .aff-list { display: none !important; }
+
 @media (max-width: 560px) {
   .quick-links { grid-template-columns: 1fr; }
+  .aff-card { min-height: 176px; padding: 14px 14px 13px; }
+  .aff-card .aff-btn { font-size: 14px; }
   body { font-size: 15.5px; padding-left: 12px; padding-right: 12px; }
   .hero { padding: 18px 16px 18px; border-radius: 20px; }
   .hero h1 { font-size: 24px; }
