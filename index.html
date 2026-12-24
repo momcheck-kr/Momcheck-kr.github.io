@@ -515,45 +515,65 @@
     /* 쿠팡 파트너스 상품 버튼 (항목 펼침 시 노출) */
     .coupang-cta {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       align-items: center;
       justify-content: space-between;
-      gap: 2px 8px;
+      gap: 10px;
       width: 100%;
       box-sizing: border-box;
       min-height: 46px;
       margin-top: 10px;
-      padding: 10px 14px;
+      padding: 10px 12px 10px 14px;
       border-radius: 14px;
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--accent-soft) 100%);
-      border: 1px solid #F3CDD3;
+      background: #ffffff;
+      border: 1.5px solid #f0c2ce;
       color: var(--key);
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       line-height: 1.35;
-      box-shadow: 0 2px 8px rgba(216, 91, 110, 0.08);
+      box-shadow: 0 3px 10px rgba(214, 93, 127, 0.14), 0 1px 2px rgba(0, 0, 0, 0.05);
       -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .coupang-cta:active { transform: scale(0.985); }
+    .coupang-cta:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 4px rgba(214, 93, 127, 0.12), 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
     .coupang-cta-name {
-      color: var(--text);
-      font-weight: 700;
+      flex: 1;
       min-width: 0;
+      color: #222;
+      font-weight: 700;
+      line-height: 1.3;
       word-break: keep-all;
     }
     .coupang-cta-go {
       flex-shrink: 0;
-      color: var(--key);
-      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      background: #fce7ee;
+      border: 1px solid #f3bccd;
+      color: #c43c65;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 700;
       white-space: nowrap;
+      line-height: 1.2;
     }
     .coupang-cta.is-family {
-      background: var(--fill);
-      border-color: var(--border);
-      box-shadow: none;
+      background: #ffffff;
+      border-color: #d5d0cc;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
     }
-    .coupang-cta.is-family .coupang-cta-go { color: var(--text); }
+    .coupang-cta.is-family:active {
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+    .coupang-cta.is-family .coupang-cta-go {
+      background: #f0eeec;
+      border-color: #d8d3cf;
+      color: #444;
+    }
     .top4-card {
       background: linear-gradient(180deg, #FFF7F8 0%, #FCFAF8 100%);
       border: 1px solid #EED5D9;
