@@ -481,7 +481,23 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .guide-list p { margin: 4px 0 0; font-size: 13.5px; color: var(--quiet); line-height: 1.65; }
 .guide-list .g-more { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--key); }
 
+
+/* 바로가기 (2027 지원금 계산기 · 소개·FAQ) */
+.quick-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 16px; }
+.quick-links a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 16px;
+  text-decoration: none;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.quick-links a:hover { border-color: var(--soft-line); }
+.quick-links strong { display: block; font-size: 14px; font-weight: 800; color: var(--key); line-height: 1.45; }
+.quick-links span { display: block; font-size: 12px; color: var(--quiet); line-height: 1.55; margin-top: 2px; }
+
 @media (max-width: 560px) {
+  .quick-links { grid-template-columns: 1fr; }
   body { font-size: 15.5px; padding-left: 12px; padding-right: 12px; }
   .hero { padding: 18px 16px 18px; border-radius: 20px; }
   .hero h1 { font-size: 24px; }

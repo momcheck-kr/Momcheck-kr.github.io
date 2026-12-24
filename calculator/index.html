@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Google tag (gtag.js) · 본인 기기 통계 제외: ?notrack=1 설정 / ?notrack=0 해제 (localStorage: kongdak_notrack) -->
+  <script>
+    (function () {
+      var KEY = "kongdak_notrack", skip = false;
+      try {
+        var nt = new URLSearchParams(window.location.search).get("notrack");
+        if (nt === "1") localStorage.setItem(KEY, "1");
+        else if (nt === "0") localStorage.removeItem(KEY);
+        skip = localStorage.getItem(KEY) === "1";
+      } catch (e) {}
+      window["ga-disable-G-THHZSNQVGW"] = skip;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      // 자동 page_view 끄기: 현재 gtag.js는 config 옵션만으로 막히지 않아 gtag('set')도 함께 호출(gtag('js') 이전에 설정)
+      gtag("set", "send_page_view", false);
+      gtag("js", new Date());
+      gtag("config", "G-THHZSNQVGW", { send_page_view: false });
+      if (!skip) {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-THHZSNQVGW";
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+  <title>2027 출생아 지원금 계산기 — 아이맞이지원금·아동기본수당 | 콩닥체크</title>
+  <meta name="description" content="2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요." />
+  <link rel="canonical" href="https://momcheck-kr.github.io/calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="콩닥체크 (KongdakCheck)" />
+  <meta property="og:title" content="2027 출생아 지원금 계산기 — 아이맞이지원금·아동기본수당" />
+  <meta property="og:description" content="2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요." />
+  <meta property="og:url" content="https://momcheck-kr.github.io/calculator/" />
+  <meta property="og:image" content="https://momcheck-kr.github.io/og-image-kongdakcheck.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2027 출생아 지원금 계산기 — 아이맞이지원금·아동기본수당" />
+  <meta name="twitter:description" content="2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요." />
+  <meta name="twitter:image" content="https://momcheck-kr.github.io/og-image-kongdakcheck.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#FAF7F5" />
+  <meta name="color-scheme" content="light only" />
+  <link rel="stylesheet" href="../guide/guide.css" />
+  <style>
+    .calc-card { padding-bottom: 20px; }
+    .calc-group + .calc-group { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .calc-label { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14.5px; font-weight: 800; margin-bottom: 8px; }
+    .calc-label .opt-tag { font-size: 11px; font-weight: 700; color: var(--quiet); background: var(--fill); border-radius: 999px; padding: 2px 8px; line-height: 1.5; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .opt-btn {
+      appearance: none; font: inherit; text-align: left; cursor: pointer;
+      flex: 1 1 120px; min-height: 48px; padding: 9px 12px;
+      border-radius: 14px; border: 1px solid var(--border); background: #fff; color: var(--text);
+      font-size: 13.5px; font-weight: 700; line-height: 1.35;
+      transition: border-color 120ms ease-out, background 120ms ease-out;
+    }
+    .opt-row.short .opt-btn { flex-basis: 86px; }
+    .opt-row.wide .opt-btn { flex-basis: 150px; }
+    .opt-btn small { display: block; font-size: 11px; font-weight: 600; color: var(--quiet); margin-top: 1px; line-height: 1.35; }
+    .opt-btn.is-active { background: var(--accent-soft); border-color: var(--key); color: var(--key); box-shadow: 0 0 0 1px var(--key) inset; }
+    .opt-btn.is-active small { color: #B4475A; }
+    .opt-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+
+    .calc-result {
+      background: linear-gradient(180deg, #FFF8F9 0%, #FFFFFF 100%);
+      border: 1.5px solid rgba(216, 91, 110, 0.32); border-radius: 22px; padding: 20px 20px 18px;
+    }
+    .result-label { margin: 0; font-size: 13px; font-weight: 700; color: var(--quiet); }
+    .result-total { margin: 2px 0 4px; font-size: 40px; line-height: 1.2; font-weight: 800; letter-spacing: -0.03em; color: var(--key); font-variant-numeric: tabular-nums; }
+    .result-summary { margin: 0 0 8px; font-size: 13px; color: #374151; font-weight: 600; line-height: 1.55; }
+    .result-badge { display: inline-block; margin: 0; font-size: 11.5px; font-weight: 700; color: var(--amber); background: var(--amber-bg); border: 1px solid var(--amber-line); border-radius: 999px; padding: 4px 10px; line-height: 1.4; }
+    .result-note { margin-top: 12px; background: #FFFFFF; border: 1px solid var(--soft-line); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; color: #374151; }
+    .result-note strong { display: block; font-size: 13px; color: var(--key); margin-bottom: 2px; }
+    .result-note[hidden] { display: none; }
+
+    .calc-table tbody th { white-space: normal; font-weight: 800; font-size: 13.5px; line-height: 1.5; }
+    .calc-table tbody th .row-sub { display: block; font-weight: 600; font-size: 11.5px; color: var(--quiet); line-height: 1.5; margin-top: 2px; }
+    .calc-table td.amt { text-align: right; white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 14px; vertical-align: top; }
+    .calc-table td.amt.zero { color: var(--quiet); font-weight: 700; }
+    .calc-table thead th:last-child { text-align: right; }
+    .calc-table tfoot th, .calc-table tfoot td { background: #FFF8F9; font-weight: 800; border-top: 1.5px solid var(--soft-line); border-bottom: 0; }
+    .calc-table tfoot td { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--key); font-size: 15px; }
+
+    .rule-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .rule-list li { background: var(--fill); border-radius: 12px; padding: 10px 13px; font-size: 13.5px; color: #374151; line-height: 1.65; }
+    .rule-list strong { display: block; color: var(--text); font-size: 13.5px; margin-bottom: 1px; }
+
+    @media (max-width: 560px) {
+      .result-total { font-size: 34px; }
+      .opt-btn { min-height: 50px; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://momcheck-kr.github.io/calculator/#calculator",
+      "name": "2027 출생아 지원금 계산기",
+      "alternateName": [
+        "아이맞이지원금 계산기",
+        "아동기본수당 계산기",
+        "2027 지원금 계산기"
+      ],
+      "url": "https://momcheck-kr.github.io/calculator/",
+      "description": "2027년 출생아 기준 아이맞이지원금(첫째 1,000만·둘째 1,200만·셋째 1,500만), 아동기본수당(월 20만·우대 30만), 0~1세 가정보육 가산(월 30만), 국민행복카드 임신·출산 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 0~24개월 기준으로 바로 계산해 보세요.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "모던 웹 브라우저(스마트폰·태블릿·PC)",
+      "inLanguage": "ko",
+      "image": "https://momcheck-kr.github.io/og-image-kongdakcheck.png",
+      "dateModified": "2026-12-24",
+      "isPartOf": {
+        "@type": "WebApplication",
+        "name": "콩닥체크",
+        "url": "https://momcheck-kr.github.io/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "콩닥체크 (KongdakCheck)",
+        "url": "https://momcheck-kr.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://momcheck-kr.github.io/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://momcheck-kr.github.io/calculator/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "2027년 출생아 지원금은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 7월 이후 출생아(2027년 1~6월 출생아는 차액 정산) 기준으로 아이맞이지원금이 첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원(우대지역 +500만 원)이고, 아동기본수당은 13세 미만 월 20만 원(우대지역 월 30만 원)이에요. 0~1세를 가정에서 돌보면 월 30만 원이 더해집니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 1~6월 출생아는 어떻게 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "7월 법 시행 전까지 기존 첫만남이용권(첫째 200만·둘째 이상 300만 원)과 부모급여·아동수당을 먼저 받고, 7월 이후 아이맞이지원금·아동기본수당과의 차액을 일괄 정산받아요. 최종 금액은 7월 이후 출생아와 같아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "우대지역은 어떤 곳인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "인구감소지역 등 정부가 정한 우대지역이 해당되며, 아이맞이지원금 +500만 원과 아동기본수당 월 +10만 원(절반 현금·절반 지역화폐)이 추가돼요. 실제 적용 지역은 복지로·정부24에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "국민행복카드 임신·출산 진료비는 다태아도 같은가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "단태아는 100만 원, 다태아는 기본 140만 원이고 임신 20주 이상 유지·출산 시 태아당 100만 원까지 추가 지급돼 쌍둥이는 총 200만 원까지 받을 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과만 믿고 신청해도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 이 계산기는 공식 안내를 바탕으로 한 참고용 추정치예요. 소득·거주지·출생 연도·지자체 조례에 따라 달라질 수 있으니 신청 전 복지로·정부24·보건복지상담센터(129)에서 꼭 확인하세요."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "콩닥체크",
+          "item": "https://momcheck-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "2027 출생아 지원금 계산기",
+          "item": "https://momcheck-kr.github.io/calculator/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="guide-top">
+    <a class="brand" href="../">
+      <span class="brand-badge">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M16 42C16 34 22 31 32 31C42 31 48 34 48 42C48 51 41 56 32 56C23 56 16 51 16 42Z" fill="#FFD9E0"/>
+          <path d="M18 41C24 46 40 46 46 41" stroke="#F4A8B8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="28" r="16" fill="#FFE8DF"/>
+          <path d="M28 12.5C29.5 8 35.5 8 36 12C34 13 30.5 13.5 28 12.5Z" fill="#6E4B45"/>
+          <circle cx="15.5" cy="28" r="3" fill="#FFE0D4"/>
+          <circle cx="48.5" cy="28" r="3" fill="#FFE0D4"/>
+          <path d="M22.5 27.5C23.5 25.5 26.5 25.5 27.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M36.5 27.5C37.5 25.5 40.5 25.5 41.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="21" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <ellipse cx="43" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <path d="M29 33C30.5 35.2 33.5 35.2 35 33" stroke="#4A3230" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="23" cy="43" r="3.4" fill="#FFE8DF"/>
+          <circle cx="41" cy="43" r="3.4" fill="#FFE8DF"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>콩닥체크</strong><small>지원금 계산기</small></span>
+    </a>
+    <a class="home-link" href="../">콩닥체크 홈</a>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="../">콩닥체크</a> › <span>2027 출생아 지원금 계산기</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">2027 출생아 지원금 계산기</p>
+      <h1>2027년 출생아 지원금, 우리 아이는 얼마 받을까요?</h1>
+      <p class="lede">
+        출산 예정 시기, 자녀 순위, 지역, 보육 방식, 단태·다태만 고르면
+        <strong>0~24개월 동안 받을 수 있는 핵심 지원금 합계</strong>를 바로 계산해 드려요.
+        2026년 12월 기준 2027년 개편안과 공식 안내를 반영했어요.
+      </p>
+      <ul class="chips">
+        <li>2026-12-02 국회 의결 개편안 반영</li>
+        <li>참고용 추정치</li>
+        <li>무료 · 입력값 저장 없음</li>
+      </ul>
+    </header>
+
+    <section class="card calc-card" id="calc" aria-label="2027 출생아 지원금 계산기 입력">
+      <div class="calc-group">
+        <div class="calc-label" id="lbl-birth">출생 예정 시기</div>
+        <div class="opt-row wide" role="group" aria-labelledby="lbl-birth" data-group="birth">
+          <button type="button" class="opt-btn" data-value="h1" aria-pressed="false">2027년 1~6월<small>기존 급여 후 7월 차액 정산</small></button>
+          <button type="button" class="opt-btn is-active" data-value="h2" aria-pressed="true">2027년 7월 이후<small>개편 제도 바로 적용</small></button>
+          <button type="button" class="opt-btn" data-value="old" aria-pressed="false">2026년 이전 참고<small>개편 전 제도 기준</small></button>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <div class="calc-label" id="lbl-rank">자녀 순위</div>
+        <div class="opt-row short" role="group" aria-labelledby="lbl-rank" data-group="rank">
+          <button type="button" class="opt-btn is-active" data-value="first" aria-pressed="true">첫째</button>
+          <button type="button" class="opt-btn" data-value="second" aria-pressed="false">둘째</button>
+          <button type="button" class="opt-btn" data-value="third" aria-pressed="false">셋째 이상</button>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <div class="calc-label" id="lbl-region">지역 구분</div>
+        <div class="opt-row" role="group" aria-labelledby="lbl-region" data-group="region">
+          <button type="button" class="opt-btn is-active" data-value="general" aria-pressed="true">일반지역<small>기본 금액</small></button>
+          <button type="button" class="opt-btn" data-value="pref" aria-pressed="false">우대지역<small>+500만 · 월 +10만</small></button>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <div class="calc-label" id="lbl-care">보육 방식</div>
+        <div class="opt-row" role="group" aria-labelledby="lbl-care" data-group="care">
+          <button type="button" class="opt-btn is-active" data-value="home" aria-pressed="true">0~1세 가정보육<small>월 +30만 원</small></button>
+          <button type="button" class="opt-btn" data-value="daycare" aria-pressed="false">어린이집 등원<small>가산 없음</small></button>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <div class="calc-label" id="lbl-fetus">단태 / 다태</div>
+        <div class="opt-row short" role="group" aria-labelledby="lbl-fetus" data-group="fetus">
+          <button type="button" class="opt-btn is-active" data-value="single" aria-pressed="true">단태아<small>행복카드 100만</small></button>
+          <button type="button" class="opt-btn" data-value="multi" aria-pressed="false">다태아<small>기본 140만</small></button>
+        </div>
+      </div>
+
+      <div class="calc-group">
+        <div class="calc-label" id="lbl-local">지자체 임산부 교통비 참고 <span class="opt-tag">선택 · 거주지 확인 필요</span></div>
+        <div class="opt-row short" role="group" aria-labelledby="lbl-local" data-group="local">
+          <button type="button" class="opt-btn is-active" data-value="none" aria-pressed="true">선택 안 함</button>
+          <button type="button" class="opt-btn" data-value="seoul" aria-pressed="false">서울 70만</button>
+          <button type="button" class="opt-btn" data-value="incheon" aria-pressed="false">인천 50만</button>
+          <button type="button" class="opt-btn" data-value="cheonan" aria-pressed="false">천안 50만</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="calc-result" id="result" aria-live="polite" aria-label="계산 결과">
+      <p class="result-label">0~24개월 예상 합계</p>
+      <p class="result-total" id="resultTotal">2,300만 원</p>
+      <p class="result-summary" id="resultSummary">2027년 7월 이후 · 첫째 · 일반지역 · 0~1세 가정보육 · 단태아 기준</p>
+      <p class="result-badge">참고용 추정치 · 공식 발표/복지로 확인 필요</p>
+      <div class="result-note" id="resultNote" hidden></div>
+    </section>
+
+    <section class="card" id="breakdown">
+      <h2>항목별 내역 (0~24개월)</h2>
+      <div class="table-wrap">
+        <table class="calc-table">
+          <caption id="tableCaption">2027년 7월 이후 출생아 · 첫째 · 일반지역 · 단태아 기준 (0~24개월)</caption>
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">금액</th></tr>
+          </thead>
+          <tbody id="breakdownBody"></tbody>
+          <tfoot>
+            <tr><th scope="row">합계</th><td id="breakdownTotal">2,300만 원</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="small">위 금액은 2026년 12월 기준 공개 자료와 2027년 개편안(2026년 12월 2일 국회 의결)을 바탕으로 한 <strong>참고용 추정치</strong>예요. 지역·소득·출생 연도·지자체 조례에 따라 달라질 수 있으니 신청 전 복지로·정부24·보건복지상담센터(129)에서 꼭 확인하세요.</p>
+    </section>
+
+    <section class="card" id="basis">
+      <h2>계산에 반영한 2027년 기준</h2>
+      <ul class="rule-list">
+        <li><strong>아이맞이지원금</strong>첫째 1,000만 원 · 둘째 1,200만 원 · 셋째 이상 1,500만 원, 우대지역 +500만 원. 첫만남이용권·부모급여·아동수당을 통합한 지원금으로 분기 4회 나눠 지급돼요. 2027년 1~6월 출생아는 7월 법 시행 전까지 기존 급여를 먼저 받고 7월 이후 차액을 일괄 정산받아요.</li>
+        <li><strong>아동기본수당</strong>13세 미만 아동에게 매달 지급. 기본지역 월 20만 원, 우대지역 월 30만 원(절반 현금·절반 지역화폐). 이 계산기는 출생 후 24개월분만 합계에 넣었어요.</li>
+        <li><strong>0~1세 가정보육 가산</strong>0~1세 아이를 가정에서 돌보면 아동기본수당에 월 30만 원 현금을 더해요(24개월 기준 720만 원). 어린이집에 다니면 가산 대신 영유아보육료가 지원돼요.</li>
+        <li><strong>국민행복카드 임신·출산 진료비</strong>단태아 100만 원, 다태아 기본 140만 원. 임신 20주 이상 유지·출산 시 태아당 100만 원까지 추가 지급되어 쌍둥이는 총 200만 원까지 받을 수 있어요.</li>
+        <li><strong>지자체 임산부 교통비 (참고)</strong>서울 70만 원+(다자녀 추가), 인천·천안 50만 원. 거주 기간·신청 시기·사용처가 지자체마다 달라 <strong>거주지 확인이 필요해요.</strong></li>
+        <li><strong>계산에서 뺀 항목</strong>산후도우미(산모·신생아 건강관리), 기저귀·조제분유 바우처, 출산휴가·육아휴직 급여, 지자체 출산지원금, 세제 혜택은 소득·고용·지역 조건에 따라 달라 이 합계에 넣지 않았어요.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-item">
+        <h3><span>Q.</span>2027년 출생아 지원금은 얼마인가요?</h3>
+        <p>2027년 7월 이후 출생아(2027년 1~6월 출생아는 차액 정산) 기준으로 아이맞이지원금이 첫째 1,000만 원, 둘째 1,200만 원, 셋째 이상 1,500만 원(우대지역 +500만 원)이고, 아동기본수당은 13세 미만 월 20만 원(우대지역 월 30만 원)이에요. 0~1세를 가정에서 돌보면 월 30만 원이 더해집니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>2027년 1~6월 출생아는 어떻게 받나요?</h3>
+        <p>7월 법 시행 전까지 기존 첫만남이용권(첫째 200만·둘째 이상 300만 원)과 부모급여·아동수당을 먼저 받고, 7월 이후 아이맞이지원금·아동기본수당과의 차액을 일괄 정산받아요. 최종 금액은 7월 이후 출생아와 같아요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>우대지역은 어떤 곳인가요?</h3>
+        <p>인구감소지역 등 정부가 정한 우대지역이 해당되며, 아이맞이지원금 +500만 원과 아동기본수당 월 +10만 원(절반 현금·절반 지역화폐)이 추가돼요. 실제 적용 지역은 복지로·정부24에서 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>국민행복카드 임신·출산 진료비는 다태아도 같은가요?</h3>
+        <p>단태아는 100만 원, 다태아는 기본 140만 원이고 임신 20주 이상 유지·출산 시 태아당 100만 원까지 추가 지급돼 쌍둥이는 총 200만 원까지 받을 수 있어요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>계산 결과만 믿고 신청해도 되나요?</h3>
+        <p>아니요. 이 계산기는 공식 안내를 바탕으로 한 참고용 추정치예요. 소득·거주지·출생 연도·지자체 조례에 따라 달라질 수 있으니 신청 전 복지로·정부24·보건복지상담센터(129)에서 꼭 확인하세요.</p>
+      </div>
+    </section>
+
+    <nav class="related" aria-label="관련 가이드와 도구">
+      <h2>이어서 보면 좋은 글</h2>
+      <ul class="related-list">
+        <li><a href="../guide/benefits/"><strong>임신·출산 지원금 총정리</strong><span>신청 시점과 금액, 2027년 개편 요약</span></a></li>
+        <li><a href="../guide/parental-leave/"><strong>출산휴가·육아휴직 급여 정리</strong><span>급여 상한과 부모함께육아휴직제</span></a></li>
+        <li><a href="../about/"><strong>콩닥체크 소개 · FAQ</strong><span>서비스 소개와 개인정보·면책 안내</span></a></li>
+        <li><a href="../"><strong>콩닥체크 홈으로 가기</strong><span>출산예정일만 넣으면 주차별 체크리스트 시작</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="cta" aria-label="콩닥체크 앱 안내">
+      <span class="cta-badge">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M16 42C16 34 22 31 32 31C42 31 48 34 48 42C48 51 41 56 32 56C23 56 16 51 16 42Z" fill="#FFD9E0"/>
+          <path d="M18 41C24 46 40 46 46 41" stroke="#F4A8B8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="28" r="16" fill="#FFE8DF"/>
+          <path d="M28 12.5C29.5 8 35.5 8 36 12C34 13 30.5 13.5 28 12.5Z" fill="#6E4B45"/>
+          <circle cx="15.5" cy="28" r="3" fill="#FFE0D4"/>
+          <circle cx="48.5" cy="28" r="3" fill="#FFE0D4"/>
+          <path d="M22.5 27.5C23.5 25.5 26.5 25.5 27.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M36.5 27.5C37.5 25.5 40.5 25.5 41.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="21" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <ellipse cx="43" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <path d="M29 33C30.5 35.2 33.5 35.2 35 33" stroke="#4A3230" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="23" cy="43" r="3.4" fill="#FFE8DF"/>
+          <circle cx="41" cy="43" r="3.4" fill="#FFE8DF"/>
+        </svg>
+      </span>
+      <div class="cta-body">
+        <h2>우리 출산예정일로 지원금 신청 시기도 함께 챙겨 보세요</h2>
+        <p>콩닥체크는 출산예정일만 입력하면 지금 주차에 맞는 지원금과 신청 시기를 체크리스트로 정리해 주는 무료 웹앱이에요.</p>
+        <a class="cta-btn" href="https://momcheck-kr.github.io/">콩닥체크 시작하기 →</a>
+        <p class="cta-small">무료 · 가입 없이 출산예정일만 입력하면 바로 사용</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="하단 이동">
+      <a class="footer-home" href="../">콩닥체크 시작하기</a>
+      <a class="footer-sub" href="../guide/">가이드 14편</a>
+      <a class="footer-sub" href="../about/">소개·FAQ</a>
+    </nav>
+    <p>ⓒ 콩닥체크 (KongdakCheck)</p>
+  </footer>
+
+  <script src="../guide/guide-nav.js"></script>
+  <script>
+    (function () {
+      var state = { birth: "h2", rank: "first", region: "general", care: "home", fetus: "single", local: "none" };
+
+      var LABELS = {
+        birth: { h1: "2027년 1~6월", h2: "2027년 7월 이후", old: "2026년 이전 참고" },
+        rank: { first: "첫째", second: "둘째", third: "셋째 이상" },
+        region: { general: "일반지역", pref: "우대지역" },
+        care: { home: "0~1세 가정보육", daycare: "어린이집 등원" },
+        fetus: { single: "단태아", multi: "다태아" },
+        local: { none: "선택 안 함", seoul: "서울 70만 원", incheon: "인천 50만 원", cheonan: "천안 50만 원" }
+      };
+
+      var LOCAL = {
+        none: { sub: "선택 안 함 · 거주지·신청 시기 확인 필요", amount: 0 },
+        seoul: { sub: "서울 70만 원 (다자녀 2자녀 80만·3자녀 이상 100만) · 임신 확인 시~출산 후 6개월", amount: 70 },
+        incheon: { sub: "인천 50만 원 (인천e음 포인트) · 임신 12주~출산 후 3개월, 6개월 이상 거주 요건", amount: 50 },
+        cheonan: { sub: "천안 50만 원 (천안사랑카드) · 임신 12주~출산 후 3개월, 6개월 이상 거주 요건", amount: 50 }
+      };
+
+      function man(amount) {
+        var rounded = Math.round(amount * 10) / 10;
+        return rounded.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만 원";
+      }
+
+      function calc() {
+        var s = state;
+        var isOld = s.birth === "old";
+        var pref = s.region === "pref";
+        var rows = [];
+        var noteTitle = "";
+        var noteBody = "";
+
+        if (!isOld) {
+          var base = s.rank === "first" ? 1000 : (s.rank === "second" ? 1200 : 1500);
+          var prefBonus = pref ? 500 : 0;
+          rows.push({
+            title: "아이맞이지원금",
+            sub: "기본 " + base.toLocaleString("ko-KR") + "만 원" + (prefBonus ? " + 우대지역 500만 원" : "") + " · 분기 4회 분할 지급",
+            amount: base + prefBonus
+          });
+          var monthly = pref ? 30 : 20;
+          rows.push({
+            title: "아동기본수당 (24개월)",
+            sub: "월 " + monthly + "만 원 × 24개월 · 13세 미만 지급" + (pref ? " (우대지역은 절반 현금·절반 지역화폐)" : ""),
+            amount: monthly * 24
+          });
+          if (s.care === "home") {
+            rows.push({
+              title: "0~1세 가정보육 가산 (24개월)",
+              sub: "월 30만 원 × 24개월 · 0~1세를 가정에서 돌볼 때 현금 추가",
+              amount: 30 * 24
+            });
+          } else {
+            rows.push({
+              title: "0~1세 가정보육 가산",
+              sub: "어린이집 등원 시 가산 없음 (영유아보육료 별도 지원)",
+              amount: 0
+            });
+          }
+          if (s.birth === "h1") {
+            noteTitle = "2027년 1~6월 출생아 · 7월 차액 정산";
+            noteBody = "7월 법 시행 전까지 기존 첫만남이용권(첫째 200만·둘째 이상 300만 원)과 부모급여·아동수당을 먼저 받고, 7월 이후 아이맞이지원금·아동기본수당과의 차액을 일괄 정산받아요. 위 합계는 정산 후 최종 금액 기준이에요.";
+          }
+        } else {
+          rows.push({
+            title: "첫만남이용권",
+            sub: s.rank === "first" ? "첫째 200만 원 (2026년 기준)" : "둘째 이상 300만 원 (2026년 기준)",
+            amount: s.rank === "first" ? 200 : 300
+          });
+          if (s.care === "home") {
+            rows.push({
+              title: "부모급여 (24개월)",
+              sub: "0세 월 100만 원 × 12개월 + 1세 월 50만 원 × 12개월 (2026년 기준)",
+              amount: 100 * 12 + 50 * 12
+            });
+          } else {
+            rows.push({
+              title: "부모급여 (24개월)",
+              sub: "어린이집 이용 시 0세 차액 월 41.6만 원 × 12개월 · 1세 차액 없음",
+              amount: 41.6 * 12
+            });
+          }
+          rows.push({
+            title: "아동수당 (24개월)",
+            sub: "월 10만 원 × 24개월 · 2026년 기준 만 9세 미만" + (pref ? " (지자체 추가분 월 5천~2만 원 별도)" : ""),
+            amount: 10 * 24
+          });
+          noteTitle = "2026년 이전 출생아 · 개편 전 제도 기준";
+          noteBody = "2026년 이전에 태어난 아이는 첫만남이용권·부모급여·아동수당 제도가 적용돼요." + (pref ? " 우대지역 추가(아이맞이지원금 +500만·아동기본수당 월 +10만)는 2027년 개편부터 적용되어 이 계산에는 반영하지 않았어요." : "") + " 2027년 개편 이후 출생아와 비교해 보는 참고용이에요.";
+        }
+
+        rows.push({
+          title: "국민행복카드 임신·출산 진료비",
+          sub: s.fetus === "single" ? "단태아 100만 원 · 분만취약지 30일 이상 거주 시 20만 원 추가" : "다태아 기본 140만 원 · 태아당 100만 원까지 추가 지급(쌍둥이 200만)",
+          amount: s.fetus === "single" ? 100 : 140
+        });
+
+        var loc = LOCAL[s.local];
+        rows.push({
+          title: "지자체 임산부 교통비 (참고)",
+          sub: loc.sub,
+          amount: loc.amount
+        });
+
+        var total = rows.reduce(function (sum, r) { return sum + r.amount; }, 0);
+        return { rows: rows, total: total, noteTitle: noteTitle, noteBody: noteBody };
+      }
+
+      function render() {
+        var r = calc();
+        var s = state;
+
+        document.getElementById("resultTotal").textContent = man(r.total);
+        document.getElementById("resultSummary").textContent =
+          LABELS.birth[s.birth] + " · " + LABELS.rank[s.rank] + " · " + LABELS.region[s.region] + " · " +
+          LABELS.care[s.care] + " · " + LABELS.fetus[s.fetus] + " 기준";
+
+        var noteEl = document.getElementById("resultNote");
+        if (r.noteBody) {
+          noteEl.hidden = false;
+          noteEl.innerHTML = "<strong>" + r.noteTitle + "</strong>" + r.noteBody;
+        } else {
+          noteEl.hidden = true;
+          noteEl.innerHTML = "";
+        }
+
+        document.getElementById("tableCaption").textContent =
+          LABELS.birth[s.birth] + " 출생아 · " + LABELS.rank[s.rank] + " · " + LABELS.region[s.region] + " · " + LABELS.fetus[s.fetus] + " 기준 (0~24개월)";
+
+        var body = document.getElementById("breakdownBody");
+        body.innerHTML = "";
+        r.rows.forEach(function (row) {
+          var tr = document.createElement("tr");
+          var th = document.createElement("th");
+          th.scope = "row";
+          th.textContent = row.title;
+          var sub = document.createElement("span");
+          sub.className = "row-sub";
+          sub.textContent = row.sub;
+          th.appendChild(sub);
+          var td = document.createElement("td");
+          td.className = "amt" + (row.amount === 0 ? " zero" : "");
+          td.textContent = row.amount === 0 ? "0만 원" : man(row.amount);
+          tr.appendChild(th);
+          tr.appendChild(td);
+          body.appendChild(tr);
+        });
+        document.getElementById("breakdownTotal").textContent = man(r.total);
+      }
+
+      var groups = document.querySelectorAll(".opt-row[data-group]");
+      Array.prototype.forEach.call(groups, function (row) {
+        var key = row.getAttribute("data-group");
+        row.addEventListener("click", function (e) {
+          var btn = e.target.closest ? e.target.closest(".opt-btn") : null;
+          if (!btn || !row.contains(btn)) return;
+          state[key] = btn.getAttribute("data-value");
+          Array.prototype.forEach.call(row.querySelectorAll(".opt-btn"), function (b) {
+            var on = b === btn;
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+  <script>
+    (function () {
+      if (typeof gtag !== "function") return;
+      var link = document.querySelector('link[rel="canonical"]');
+      var url = link ? link.href : location.origin + location.pathname;
+      gtag("event", "page_view", {
+        page_title: document.title,
+        page_location: url,
+        page_path: new URL(url).pathname,
+        user_mode: (window.__momcheckFamily ? "family" : "public"),
+        content_group: "calculator"
+      });
+    })();
+  </script>
+</body>
+</html>

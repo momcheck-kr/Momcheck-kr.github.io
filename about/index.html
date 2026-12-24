@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- Google tag (gtag.js) · 본인 기기 통계 제외: ?notrack=1 설정 / ?notrack=0 해제 (localStorage: kongdak_notrack) -->
+  <script>
+    (function () {
+      var KEY = "kongdak_notrack", skip = false;
+      try {
+        var nt = new URLSearchParams(window.location.search).get("notrack");
+        if (nt === "1") localStorage.setItem(KEY, "1");
+        else if (nt === "0") localStorage.removeItem(KEY);
+        skip = localStorage.getItem(KEY) === "1";
+      } catch (e) {}
+      window["ga-disable-G-THHZSNQVGW"] = skip;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      // 자동 page_view 끄기: 현재 gtag.js는 config 옵션만으로 막히지 않아 gtag('set')도 함께 호출(gtag('js') 이전에 설정)
+      gtag("set", "send_page_view", false);
+      gtag("js", new Date());
+      gtag("config", "G-THHZSNQVGW", { send_page_view: false });
+      if (!skip) {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-THHZSNQVGW";
+        document.head.appendChild(s);
+      }
+    })();
+  </script>
+  <title>콩닥체크 소개 · 자주 묻는 질문(FAQ) | 콩닥체크</title>
+  <meta name="description" content="콩닥체크는 예비 엄마·아빠가 임신 초기부터 출산 후까지 주차별 체크리스트, 산전검사, 식단, 영양제, 태아보험, 2027년 출생아 지원금을 한곳에서 무료로 정리하는 올인원 웹앱입니다. 무료 여부, 회원가입, 배우자 공유, 개인정보 저장 방식 등 자주 묻는 질문과 면책·기준일 안내를 모았습니다." />
+  <link rel="canonical" href="https://momcheck-kr.github.io/about/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="콩닥체크 (KongdakCheck)" />
+  <meta property="og:title" content="콩닥체크 소개 · 자주 묻는 질문(FAQ)" />
+  <meta property="og:description" content="콩닥체크는 예비 엄마·아빠가 임신 초기부터 출산 후까지 주차별 체크리스트, 산전검사, 식단, 영양제, 태아보험, 2027년 출생아 지원금을 한곳에서 무료로 정리하는 올인원 웹앱입니다." />
+  <meta property="og:url" content="https://momcheck-kr.github.io/about/" />
+  <meta property="og:image" content="https://momcheck-kr.github.io/og-image-kongdakcheck.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="콩닥체크 소개 · 자주 묻는 질문(FAQ)" />
+  <meta name="twitter:description" content="콩닥체크는 예비 엄마·아빠가 임신 초기부터 출산 후까지 주차별 체크리스트, 산전검사, 식단, 영양제, 태아보험, 2027년 출생아 지원금을 한곳에서 무료로 정리하는 올인원 웹앱입니다." />
+  <meta name="twitter:image" content="https://momcheck-kr.github.io/og-image-kongdakcheck.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#FAF7F5" />
+  <meta name="color-scheme" content="light only" />
+  <link rel="stylesheet" href="../guide/guide.css" />
+  <style>
+    .lede strong { font-weight: 800; color: var(--text); }
+    .feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .feature-card { background: var(--fill); border-radius: 16px; padding: 14px 15px; }
+    .feature-num {
+      display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center;
+      border-radius: 999px; background: var(--accent-soft); color: var(--key);
+      font-size: 12.5px; font-weight: 800; margin-bottom: 6px;
+    }
+    .feature-card h3 { margin: 0 0 4px; font-size: 15.5px; line-height: 1.45; font-weight: 800; letter-spacing: -0.01em; }
+    .feature-card p { margin: 0; font-size: 13.5px; line-height: 1.65; color: #4B5563; }
+    .card#links { padding-bottom: 18px; }
+    .notice-list { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+    .notice-list li { background: var(--fill); border-radius: 12px; padding: 10px 13px; font-size: 13px; color: #4B5563; line-height: 1.65; }
+    .notice-list strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 1px; }
+    @media (max-width: 560px) {
+      .feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://momcheck-kr.github.io/#app",
+      "name": "콩닥체크",
+      "alternateName": [
+        "KongdakCheck",
+        "콩닥체크 임신·출산 체크리스트"
+      ],
+      "url": "https://momcheck-kr.github.io/",
+      "description": "콩닥체크는 예비 엄마·아빠가 임신 초기부터 출산 후까지 주차별 체크리스트, 산전검사, 식단, 영양제, 태아보험, 2027년 출생아 지원금을 한곳에서 무료로 정리하는 올인원 웹앱입니다.",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "모던 웹 브라우저(스마트폰·태블릿·PC)",
+      "inLanguage": "ko",
+      "image": "https://momcheck-kr.github.io/og-image-kongdakcheck.png",
+      "featureList": [
+        "주차별 체크리스트 6개 탭: 출산예정일을 넣으면 지금 주차에 필요한 항목만 보여 줘요. 지원금·식단·영양제·태아보험·산전검사·출산준비를 체크박스로 관리하고 진행률을 확인할 수 있어요.",
+        "2027년 출생아 지원금 계산기: 아이맞이지원금, 아동기본수당, 0~1세 가정보육 가산, 국민행복카드 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 바로 계산해요.",
+        "시기별 지원금·신청 시점 정리: 임신 초기(1~12주)·중기(13~27주)·후기~출산 직후로 나눠 받을 수 있는 지원금과 바우처, 신청 시기를 체크리스트로 알려 줘요.",
+        "임신·출산 가이드 14편: 임신 12주차·20주차 증상, NIPT·임신성 당뇨 검사, 엽산·철분, 입덧, 출산준비물, 산후조리원, 신생아 예방접종, 출산휴가·육아휴직까지 출처와 확인 시점을 밝혀 정리했어요.",
+        "초음파 성장 곡선 아기 캐릭터: 출산예정일을 기준으로 아기 캐릭터가 주차별 태아 크기만큼 자라고, 하트를 누를수록 마음이 쌓여요. 태명을 넣으면 화면에 함께 보여요.",
+        "배우자 공유 · 가족용 모드: '배우자 공유' 버튼으로 출산예정일과 체크 내역을 담은 링크를 복사해 카톡으로 보내면, 상대방도 로그인 없이 열어볼 수 있어요. 가족용 모드(?family=1)에서는 제휴 링크가 제휴 없는 일반 검색 링크로 바뀌고, 홈 화면에 추가하면 앱처럼 열려요."
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW",
+        "availability": "https://schema.org/InStock"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "콩닥체크 (KongdakCheck)",
+        "url": "https://momcheck-kr.github.io/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://momcheck-kr.github.io/icon-512.png"
+        }
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://momcheck-kr.github.io/about/",
+      "url": "https://momcheck-kr.github.io/about/",
+      "name": "콩닥체크 소개 · 자주 묻는 질문(FAQ)",
+      "description": "콩닥체크는 예비 엄마·아빠가 임신 초기부터 출산 후까지 주차별 체크리스트, 산전검사, 식단, 영양제, 태아보험, 2027년 출생아 지원금을 한곳에서 무료로 정리하는 올인원 웹앱입니다. 무료 여부, 회원가입, 배우자 공유, 개인정보 저장 방식 등 자주 묻는 질문과 면책·기준일 안내를 모았습니다.",
+      "inLanguage": "ko",
+      "isPartOf": {
+        "@id": "https://momcheck-kr.github.io/#website"
+      },
+      "about": {
+        "@id": "https://momcheck-kr.github.io/#app"
+      },
+      "dateModified": "2026-12-24"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://momcheck-kr.github.io/#website",
+      "name": "콩닥체크 (KongdakCheck)",
+      "url": "https://momcheck-kr.github.io/",
+      "inLanguage": "ko"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://momcheck-kr.github.io/about/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "콩닥체크는 무료인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, 모든 기능을 회원가입과 결제 없이 무료로 쓸 수 있어요. 운영을 위해 메인 체크리스트의 일부 제품 링크에는 쿠팡 파트너스 제휴가 포함될 수 있고, 가족용 모드(?family=1)에서는 제휴 없는 일반 검색 링크로 바뀝니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "회원가입이 필요한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 계정이나 앱 설치 없이 브라우저에서 출산예정일만 입력하면 바로 사용할 수 있어요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배우자와 어떻게 공유하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "상단의 '배우자 공유' 버튼을 누르면 출산예정일과 체크 내역이 담긴 링크가 복사돼요. 카톡 등으로 보내면 상대방도 로그인 없이 열어볼 수 있고, 이름과 태명은 링크에 포함되지 않아요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 정보는 안전한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "출산예정일, 이름·태명, 체크 상태는 이용자의 브라우저 저장 공간(localStorage)에만 보관되고 서버로 전송되지 않아요. 기기나 브라우저를 바꾸면 다시 입력해야 하며, 공유 링크에는 출산예정일과 체크 내역만 담겨요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년 지원금 기준은 최신인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 개편안(아이맞이지원금·아동기본수당, 2026년 12월 2일 국회 의결)과 2026년 12월 기준 공식 안내를 반영했으며, 내용 확인일은 2026년 12월 24일이에요. 제도와 금액은 바뀔 수 있으니 신청 전 복지로·정부24·보건복지상담센터(129)에서 최신 내용을 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "의료·법률·보험 자문인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 콩닥체크는 일반적인 참고 정보를 정리한 도구이며 의료·법률·보험 자문을 대신하지 않아요. 복용·진료·보험 가입은 담당 전문의·약사·보험 전문가와 상의하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "어떤 기기에서 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "스마트폰·태블릿·PC 브라우저에서 모두 무료로 쓸 수 있어요. '홈 화면 추가'로 설치하면 앱처럼 바로 열 수 있습니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "콩닥체크",
+          "item": "https://momcheck-kr.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "소개·FAQ",
+          "item": "https://momcheck-kr.github.io/about/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header class="guide-top">
+    <a class="brand" href="../">
+      <span class="brand-badge">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M16 42C16 34 22 31 32 31C42 31 48 34 48 42C48 51 41 56 32 56C23 56 16 51 16 42Z" fill="#FFD9E0"/>
+          <path d="M18 41C24 46 40 46 46 41" stroke="#F4A8B8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="28" r="16" fill="#FFE8DF"/>
+          <path d="M28 12.5C29.5 8 35.5 8 36 12C34 13 30.5 13.5 28 12.5Z" fill="#6E4B45"/>
+          <circle cx="15.5" cy="28" r="3" fill="#FFE0D4"/>
+          <circle cx="48.5" cy="28" r="3" fill="#FFE0D4"/>
+          <path d="M22.5 27.5C23.5 25.5 26.5 25.5 27.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M36.5 27.5C37.5 25.5 40.5 25.5 41.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="21" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <ellipse cx="43" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <path d="M29 33C30.5 35.2 33.5 35.2 35 33" stroke="#4A3230" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="23" cy="43" r="3.4" fill="#FFE8DF"/>
+          <circle cx="41" cy="43" r="3.4" fill="#FFE8DF"/>
+        </svg>
+      </span>
+      <span class="brand-text"><strong>콩닥체크</strong><small>소개 · FAQ</small></span>
+    </a>
+    <a class="home-link" href="../">콩닥체크 홈</a>
+  </header>
+
+  <main class="wrap">
+    <nav class="crumbs" aria-label="위치">
+      <a href="../">콩닥체크</a> › <span>소개·FAQ</span>
+    </nav>
+
+    <header class="hero">
+      <p class="eyebrow">공식 소개 · 자주 묻는 질문</p>
+      <h1>콩닥체크는 어떤 서비스인가요?</h1>
+      <p class="lede">
+        <strong>콩닥체크는 예비 엄마·아빠가 임신 초기부터 출산 후까지 주차별 체크리스트, 산전검사, 식단, 영양제, 태아보험, 2027년 출생아 지원금을 한곳에서 무료로 정리하는 올인원 웹앱입니다.</strong>
+        출산예정일만 입력하면 지금 주차에 맞는 할 일과 신청 시기를 보여 주고, 회원가입이나 앱 설치 없이 브라우저에서 바로 쓸 수 있어요.
+      </p>
+      <ul class="chips">
+        <li>무료 · 회원가입 없음</li>
+        <li>스마트폰·PC 웹앱</li>
+        <li>기준일 2026년 12월 24일</li>
+        <li>입력값은 내 브라우저에만 저장</li>
+      </ul>
+    </header>
+
+    <section class="card" id="summary" aria-label="콩닥체크 한눈에 보기">
+      <h2>한눈에 보기</h2>
+      <div class="facts four">
+        <div class="fact"><b>6개 탭</b><span>주차별 체크리스트</span></div>
+        <div class="fact"><b>14편</b><span>임신·출산 가이드</span></div>
+        <div class="fact"><b>2027 개편</b><span>지원금 계산기 반영</span></div>
+        <div class="fact"><b>0원</b><span>사용료 (무료)</span></div>
+      </div>
+      <p class="small" style="margin-top:12px;">출산예정일·이름·태명·체크 상태는 서버가 아니라 이용자 브라우저의 저장 공간(localStorage)에만 보관돼요.</p>
+    </section>
+
+    <section class="card" id="features">
+      <h2>핵심 기능 6가지</h2>
+      <div class="feature-grid">
+      <div class="feature-card">
+        <span class="feature-num" aria-hidden="true">1</span>
+        <h3>주차별 체크리스트 6개 탭</h3>
+        <p>출산예정일을 넣으면 지금 주차에 필요한 항목만 보여 줘요. 지원금·식단·영양제·태아보험·산전검사·출산준비를 체크박스로 관리하고 진행률을 확인할 수 있어요.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num" aria-hidden="true">2</span>
+        <h3>2027년 출생아 지원금 계산기</h3>
+        <p>아이맞이지원금, 아동기본수당, 0~1세 가정보육 가산, 국민행복카드 진료비를 출산 시기·자녀 순위·지역·보육 방식에 따라 바로 계산해요.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num" aria-hidden="true">3</span>
+        <h3>시기별 지원금·신청 시점 정리</h3>
+        <p>임신 초기(1~12주)·중기(13~27주)·후기~출산 직후로 나눠 받을 수 있는 지원금과 바우처, 신청 시기를 체크리스트로 알려 줘요.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num" aria-hidden="true">4</span>
+        <h3>임신·출산 가이드 14편</h3>
+        <p>임신 12주차·20주차 증상, NIPT·임신성 당뇨 검사, 엽산·철분, 입덧, 출산준비물, 산후조리원, 신생아 예방접종, 출산휴가·육아휴직까지 출처와 확인 시점을 밝혀 정리했어요.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num" aria-hidden="true">5</span>
+        <h3>초음파 성장 곡선 아기 캐릭터</h3>
+        <p>출산예정일을 기준으로 아기 캐릭터가 주차별 태아 크기만큼 자라고, 하트를 누를수록 마음이 쌓여요. 태명을 넣으면 화면에 함께 보여요.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-num" aria-hidden="true">6</span>
+        <h3>배우자 공유 · 가족용 모드</h3>
+        <p>&#x27;배우자 공유&#x27; 버튼으로 출산예정일과 체크 내역을 담은 링크를 복사해 카톡으로 보내면, 상대방도 로그인 없이 열어볼 수 있어요. 가족용 모드(?family=1)에서는 제휴 링크가 제휴 없는 일반 검색 링크로 바뀌고, 홈 화면에 추가하면 앱처럼 열려요.</p>
+      </div>
+      </div>
+    </section>
+
+    <nav class="card" id="links" aria-label="주요 가이드와 계산기">
+      <h2>주요 가이드·계산기 바로가기</h2>
+      <ul class="related-list">
+        <li><a href="../"><strong>콩닥체크 홈</strong><span>출산예정일만 넣으면 주차별 체크리스트 시작</span></a></li>
+        <li><a href="../calculator/"><strong>2027 출생아 지원금 계산기</strong><span>아이맞이지원금·아동기본수당·가정보육 가산 한 번에 계산</span></a></li>
+        <li><a href="../guide/"><strong>임신·출산 가이드 14편</strong><span>주차별 증상·검사·영양제·출산준비를 한 곳에서</span></a></li>
+        <li><a href="../guide/benefits/"><strong>임신·출산 지원금 총정리</strong><span>신청 시점과 금액, 2027년 개편 요약</span></a></li>
+        <li><a href="../guide/parental-leave/"><strong>출산휴가·육아휴직 급여 정리</strong><span>급여 상한과 부모함께육아휴직제</span></a></li>
+      </ul>
+    </nav>
+
+    <section class="card" id="faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-item">
+        <h3><span>Q.</span>콩닥체크는 무료인가요?</h3>
+        <p>네, 모든 기능을 회원가입과 결제 없이 무료로 쓸 수 있어요. 운영을 위해 메인 체크리스트의 일부 제품 링크에는 쿠팡 파트너스 제휴가 포함될 수 있고, 가족용 모드(?family=1)에서는 제휴 없는 일반 검색 링크로 바뀝니다.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>회원가입이 필요한가요?</h3>
+        <p>아니요. 계정이나 앱 설치 없이 브라우저에서 출산예정일만 입력하면 바로 사용할 수 있어요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>배우자와 어떻게 공유하나요?</h3>
+        <p>상단의 &#x27;배우자 공유&#x27; 버튼을 누르면 출산예정일과 체크 내역이 담긴 링크가 복사돼요. 카톡 등으로 보내면 상대방도 로그인 없이 열어볼 수 있고, 이름과 태명은 링크에 포함되지 않아요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>입력한 정보는 안전한가요?</h3>
+        <p>출산예정일, 이름·태명, 체크 상태는 이용자의 브라우저 저장 공간(localStorage)에만 보관되고 서버로 전송되지 않아요. 기기나 브라우저를 바꾸면 다시 입력해야 하며, 공유 링크에는 출산예정일과 체크 내역만 담겨요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>2027년 지원금 기준은 최신인가요?</h3>
+        <p>2027년 개편안(아이맞이지원금·아동기본수당, 2026년 12월 2일 국회 의결)과 2026년 12월 기준 공식 안내를 반영했으며, 내용 확인일은 2026년 12월 24일이에요. 제도와 금액은 바뀔 수 있으니 신청 전 복지로·정부24·보건복지상담센터(129)에서 최신 내용을 확인하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>의료·법률·보험 자문인가요?</h3>
+        <p>아니요. 콩닥체크는 일반적인 참고 정보를 정리한 도구이며 의료·법률·보험 자문을 대신하지 않아요. 복용·진료·보험 가입은 담당 전문의·약사·보험 전문가와 상의하세요.</p>
+      </div>
+      <div class="faq-item">
+        <h3><span>Q.</span>어떤 기기에서 쓸 수 있나요?</h3>
+        <p>스마트폰·태블릿·PC 브라우저에서 모두 무료로 쓸 수 있어요. &#x27;홈 화면 추가&#x27;로 설치하면 앱처럼 바로 열 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="sources" id="notice">
+      <h2>면책·기준일·개인정보 안내</h2>
+      <p class="sources-meta">기준일: 2026년 12월 24일 · 운영: 콩닥체크 (KongdakCheck)</p>
+      <ul class="notice-list">
+        <li><strong>참고 정보 안내</strong>콩닥체크의 모든 내용은 일반적인 참고 정보이며 의학적 진단·처방, 법률, 보험 자문을 대신하지 않아요. 복용·진료·보험 가입은 담당 전문의·약사·보험 전문가와 상의하세요.</li>
+        <li><strong>기준일</strong>2027년 개편안은 2026년 12월 2일 국회 의결 내용과 2026년 12월 기준 공식 안내를 반영했어요. 지원금은 정부·지자체 정책에 따라 달라질 수 있으니 신청 전 복지로, 정부24, 보건복지상담센터(129)에서 최신 내용을 확인하세요.</li>
+        <li><strong>개인정보</strong>출산예정일·이름·태명·체크 상태는 이용자 브라우저의 localStorage에만 저장되고 서버로 전송되지 않아요. 페이지 방문 통계는 Google Analytics로 익명 집계되며, 주소 끝에 ?notrack=1을 붙여 접속하면 본인 기기의 집계를 끌 수 있어요(?notrack=0으로 해제).</li>
+        <li><strong>제휴 안내</strong>메인 체크리스트의 일부 제품 링크에는 쿠팡 파트너스 활동의 일환으로 수수료를 제공받는 제휴 링크가 포함되어 있어요. 가족용 모드(?family=1)에서는 제휴 없는 일반 검색 링크로 바뀌며, 이 소개·계산기·가이드 페이지에는 제휴 링크가 없어요.</li>
+      </ul>
+      <p class="disclaimer">개별 지원 자격과 의료·보험에 관한 결정은 담당 기관과 전문가의 안내를 확인해 주세요.</p>
+    </section>
+
+    <section class="cta" aria-label="콩닥체크 앱 안내">
+      <span class="cta-badge">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M16 42C16 34 22 31 32 31C42 31 48 34 48 42C48 51 41 56 32 56C23 56 16 51 16 42Z" fill="#FFD9E0"/>
+          <path d="M18 41C24 46 40 46 46 41" stroke="#F4A8B8" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="32" cy="28" r="16" fill="#FFE8DF"/>
+          <path d="M28 12.5C29.5 8 35.5 8 36 12C34 13 30.5 13.5 28 12.5Z" fill="#6E4B45"/>
+          <circle cx="15.5" cy="28" r="3" fill="#FFE0D4"/>
+          <circle cx="48.5" cy="28" r="3" fill="#FFE0D4"/>
+          <path d="M22.5 27.5C23.5 25.5 26.5 25.5 27.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M36.5 27.5C37.5 25.5 40.5 25.5 41.5 27.5" stroke="#4A3230" stroke-width="2.1" stroke-linecap="round"/>
+          <ellipse cx="21" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <ellipse cx="43" cy="31.5" rx="3.4" ry="2.1" fill="#F79CA9" opacity="0.72"/>
+          <path d="M29 33C30.5 35.2 33.5 35.2 35 33" stroke="#4A3230" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="23" cy="43" r="3.4" fill="#FFE8DF"/>
+          <circle cx="41" cy="43" r="3.4" fill="#FFE8DF"/>
+        </svg>
+      </span>
+      <div class="cta-body">
+        <h2>출산예정일만 넣고 바로 시작해 보세요</h2>
+        <p>임신 초기부터 출산 후까지, 지금 주차에 필요한 지원금·검사·준비물을 체크리스트로 정리해 드려요.</p>
+        <a class="cta-btn" href="https://momcheck-kr.github.io/">콩닥체크 시작하기 →</a>
+        <p class="cta-small">무료 · 가입 없이 출산예정일만 입력하면 바로 사용</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-nav" aria-label="하단 이동">
+      <a class="footer-home" href="../">콩닥체크 시작하기</a>
+      <a class="footer-sub" href="../calculator/">2027 지원금 계산기</a>
+      <a class="footer-sub" href="../guide/">가이드 14편</a>
+    </nav>
+    <p>ⓒ 콩닥체크 (KongdakCheck)</p>
+  </footer>
+
+  <script src="../guide/guide-nav.js"></script>
+  <script>
+    (function () {
+      if (typeof gtag !== "function") return;
+      var link = document.querySelector('link[rel="canonical"]');
+      var url = link ? link.href : location.origin + location.pathname;
+      gtag("event", "page_view", {
+        page_title: document.title,
+        page_location: url,
+        page_path: new URL(url).pathname,
+        user_mode: (window.__momcheckFamily ? "family" : "public"),
+        content_group: "about"
+      });
+    })();
+  </script>
+</body>
+</html>
