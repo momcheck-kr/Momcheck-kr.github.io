@@ -153,6 +153,11 @@
       .result-total { font-size: 34px; }
       .opt-btn { min-height: 50px; }
     }
+
+    /* 모바일 고정 결과 바가 입력 영역 마지막 선택 버튼을 가리지 않도록 바 높이+여유만큼 하단 여백 확보 */
+    @media (max-width: 720px) {
+      .calc-card { padding-bottom: calc(85px + env(safe-area-inset-bottom, 0px)); }
+    }
   </style>
   <script type="application/ld+json">
 {
@@ -174,7 +179,7 @@
       "browserRequirements": "모던 웹 브라우저(스마트폰·태블릿·PC)",
       "inLanguage": "ko",
       "image": "https://momcheck-kr.github.io/og-image-kongdakcheck.png",
-      "dateModified": "2026-12-24",
+      "dateModified": "2026-12-25",
       "isPartOf": {
         "@type": "WebApplication",
         "name": "콩닥체크",
@@ -590,17 +595,42 @@
         return parts.join("&");
       }
 
-      /* 공유 링크: 현재 조건 5개를 모두 담은 계산기 링크 (family·notrack·UTM 등 다른 값은 넣지 않음) */
-      function shareUrl() {
-        return window.location.origin + window.location.pathname + "?" + conditionQuery(true);
+      /* 조건 파라미터(period·order·region·care·multi)를 제외한 나머지 쿼리를 그대로 보존한다.
+         (utm_*·family·notrack 등 유입 추적·가족용 모드 파라미터가 조건 변경 때 사라지지 않도록) */
+      function nonConditionQuery() {
+        var parts = [];
+        var params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { return ""; }
+        params.forEach(function (value, key) {
+          if (PARAM_ORDER.indexOf(key) !== -1) return;
+          parts.push(encodeURIComponent(key) + "=" + encodeURIComponent(value));
+        });
+        return parts.join("&");
       }
 
-      /* 선택 변경 시 주소만 교체(히스토리 쌓지 않음). 기본값은 생략 */
+      /* 공유 링크: 현재 조건 5개 + family(현재 URL 값 그대로, 없으면 가족용 모드일 때 1) + notrack(현재 URL 값)을 담는다.
+         utm_* 등 유입 추적 파라미터는 공유 유입과 블로그 유입이 섞이지 않도록 넣지 않는다. */
+      function shareUrl() {
+        var parts = [conditionQuery(true)];
+        var params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { params = null; }
+        var familyVal = params ? params.get("family") : null;
+        if (familyVal === null && (window.__momcheckFamily === true || document.documentElement.classList.contains("is-family"))) {
+          familyVal = "1";
+        }
+        if (familyVal !== null) parts.push("family=" + encodeURIComponent(familyVal));
+        var notrackVal = params ? params.get("notrack") : null;
+        if (notrackVal !== null) parts.push("notrack=" + encodeURIComponent(notrackVal));
+        return window.location.origin + window.location.pathname + "?" + parts.join("&");
+      }
+
+      /* 선택 변경 시 주소만 교체(히스토리 쌓지 않음). 기본값 조건은 생략,
+         기존의 utm_*·family·notrack 등 다른 쿼리 파라미터는 그대로 보존 */
       function syncUrl() {
         if (!window.history || !history.replaceState) return;
-        var qs = conditionQuery(false);
+        var query = [nonConditionQuery(), conditionQuery(false)].filter(Boolean).join("&");
         try {
-          history.replaceState(history.state, "", window.location.pathname + (qs ? "?" + qs : ""));
+          history.replaceState(history.state, "", window.location.pathname + (query ? "?" + query : "") + (window.location.hash || ""));
         } catch (e) {}
       }
 
