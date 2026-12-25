@@ -660,7 +660,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 p.aff-notice {
   display: inline-block;
   max-width: 100%;
-  margin: 0 0 14px;
+  margin: 8px 0 10px;
   padding: 4px 10px;
   border-radius: 8px;
   background: #FCF7F8;
@@ -668,7 +668,7 @@ p.aff-notice {
   color: #4A3B3E;
   font-size: 1em;
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.38;
   letter-spacing: -0.01em;
   word-break: keep-all;
 }
