@@ -59,7 +59,7 @@
         "inLanguage": "ko",
         "image": "https://momcheck-kr.github.io/og-image-kongdakcheck.png",
         "datePublished": "2026-12-22",
-        "dateModified": "2026-12-22",
+        "dateModified": "2026-12-25",
         "author": { "@type": "Organization", "name": "콩닥체크 (KongdakCheck)" },
         "publisher": { "@type": "Organization", "name": "콩닥체크 (KongdakCheck)", "logo": { "@type": "ImageObject", "url": "https://momcheck-kr.github.io/icon-512.png" } },
         "mainEntityOfPage": "https://momcheck-kr.github.io/guide/birth-checklist/"
@@ -894,6 +894,14 @@
           banner.remove();
         });
       }
+
+      /* 초기 동기화 전에 사용자가 이미 체크한 항목(느린 회선에서 이 스크립트가 실행되기 전에 탭한 경우)은
+         되돌리지 않고 저장해 둔다. 기본값이 모두 미체크이므로 DOM에서 checked=true이고 저장값이 없으면 사용자 입력이다. */
+      items.forEach(function (li) {
+        var input = li.querySelector('input[type="checkbox"]');
+        var key = li.getAttribute("data-check-key");
+        if (input && input.checked && !isStoredChecked(key)) setStoredChecked(key, true);
+      });
 
       renderAll();
       setupShareReceive();
