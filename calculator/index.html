@@ -66,6 +66,10 @@
     .opt-btn.is-active { background: var(--accent-soft); border-color: var(--key); color: var(--key); box-shadow: 0 0 0 1px var(--key) inset; }
     .opt-btn.is-active small { color: #B4475A; }
     .opt-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .opt-btn:disabled, .opt-btn.is-active:disabled { opacity: 0.42; cursor: not-allowed; background: var(--fill); border-color: var(--border); color: var(--quiet); box-shadow: none; }
+    .opt-btn:disabled small { color: var(--quiet); }
+    .group-hint { margin: 7px 0 0; font-size: 12px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+    .group-hint[hidden] { display: none; }
 
     .calc-result {
       background: linear-gradient(180deg, #FFF8F9 0%, #FFFFFF 100%);
@@ -78,6 +82,47 @@
     .result-note { margin-top: 12px; background: #FFFFFF; border: 1px solid var(--soft-line); border-radius: 14px; padding: 12px 14px; font-size: 13.5px; line-height: 1.65; color: #374151; }
     .result-note strong { display: block; font-size: 13px; color: var(--key); margin-bottom: 2px; }
     .result-note[hidden] { display: none; }
+
+    .result-fetus-note {
+      margin: 10px 0 0; padding: 9px 12px; background: #FFFFFF; border: 1px solid var(--soft-line);
+      border-radius: 12px; font-size: 12.5px; line-height: 1.6; font-weight: 600; color: #4B5563; word-break: keep-all;
+    }
+    .result-fetus-note[hidden] { display: none; }
+
+    .share-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .share-btn {
+      appearance: none; font: inherit; cursor: pointer; flex: 1 1 0; min-height: 46px; padding: 10px 12px;
+      border-radius: 14px; font-size: 14px; font-weight: 800; line-height: 1.35; text-align: center;
+      transition: background 120ms ease-out, border-color 120ms ease-out;
+    }
+    .share-btn:active { transform: translateY(1px); }
+    .share-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    .share-btn-primary { background: var(--key); border: 1px solid var(--key); color: var(--on-key); }
+    .share-btn-primary:hover { background: #C94E62; border-color: #C94E62; }
+    .share-btn-sub { background: #FFFFFF; border: 1px solid rgba(216, 91, 110, 0.36); color: var(--key); }
+    .share-btn-sub:hover { background: var(--accent-soft); border-color: var(--key); }
+    .share-status { flex: 1 1 100%; margin: 0; min-height: 18px; font-size: 12.5px; line-height: 1.45; font-weight: 700; color: var(--key); text-align: center; }
+
+    /* 모바일 고정 결과 바 (입력 영역을 스크롤하는 동안만 표시, 결과 카드가 보이면 숨김) */
+    .calc-sticky { display: none; }
+    @media (max-width: 720px) {
+      .calc-sticky:not([hidden]) {
+        display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 80;
+        background: #FFFFFF; border-top: 1px solid rgba(216, 91, 110, 0.22);
+        box-shadow: 0 -8px 22px rgba(74, 50, 48, 0.10);
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+      }
+      .calc-sticky-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .calc-sticky-total { margin: 0; display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+      .calc-sticky-label { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+      .calc-sticky-total strong { font-size: 19px; font-weight: 800; color: var(--key); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .calc-sticky-btn {
+        appearance: none; border: 0; flex: 0 0 auto; min-height: 44px; padding: 0 20px; border-radius: 999px;
+        background: var(--key); color: var(--on-key); font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+      }
+      .calc-sticky-btn:active { transform: translateY(1px); }
+      .calc-sticky-btn:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+    }
 
     .local-info {
       margin-top: 14px; background: #FFFFFF; border: 1px solid var(--soft-line); border-radius: 18px; padding: 15px 16px 14px;
@@ -298,6 +343,7 @@
           <button type="button" class="opt-btn is-active" data-value="general" aria-pressed="true">일반지역<small>기본 금액</small></button>
           <button type="button" class="opt-btn" data-value="pref" aria-pressed="false">우대지역<small>+500만 · 월 +10만</small></button>
         </div>
+        <p class="group-hint" id="regionHint" hidden>2026년 이전 기준에는 지역 구분이 반영되지 않아요.</p>
       </div>
 
       <div class="calc-group">
@@ -323,6 +369,12 @@
       <p class="result-total" id="resultTotal">2,300만 원</p>
       <p class="result-summary" id="resultSummary">2027년 7월 이후 · 첫째 · 일반지역 · 0~1세 가정보육 · 단태아 기준</p>
       <p class="result-badge">참고용 추정치 · 공식 발표/복지로 확인 필요</p>
+      <p class="result-fetus-note" id="resultFetusNote" hidden>국민행복카드는 기본 140만 원으로 계산했어요. 쌍둥이는 최대 200만 원까지 가능해요</p>
+      <div class="share-row" aria-label="결과 공유">
+        <button type="button" class="share-btn share-btn-primary" id="shareBtn">결과 공유하기</button>
+        <button type="button" class="share-btn share-btn-sub" id="copyBtn">링크 복사</button>
+        <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
+      </div>
       <div class="result-note" id="resultNote" hidden></div>
     </section>
 
@@ -473,10 +525,18 @@
     <p>ⓒ 콩닥체크 (KongdakCheck)</p>
   </footer>
 
+  <div class="calc-sticky" id="calcSticky" role="region" aria-label="0~24개월 합계 요약" hidden>
+    <div class="calc-sticky-inner">
+      <p class="calc-sticky-total"><span class="calc-sticky-label">0~24개월 합계</span><strong id="stickyTotal">2,300만 원</strong></p>
+      <button type="button" class="calc-sticky-btn" id="stickyGo">결과 보기</button>
+    </div>
+  </div>
+
   <script src="../guide/guide-nav.js"></script>
   <script>
     (function () {
       var state = { birth: "h2", rank: "first", region: "general", care: "home", fetus: "single" };
+      var DEFAULTS = { birth: "h2", rank: "first", region: "general", care: "home", fetus: "single" };
 
       var LABELS = {
         birth: { h1: "2027년 1~6월", h2: "2027년 7월 이후", old: "2026년 이전 참고" },
@@ -485,6 +545,77 @@
         care: { home: "0~1세 가정보육", daycare: "어린이집 등원" },
         fetus: { single: "단태아", multi: "다태아" }
       };
+
+      /* 공유 버튼·URL 파라미터용 짧은 표기 */
+      var SHARE_BIRTH = { h1: "2027년 1~6월", h2: "2027년 7월 이후", old: "2026년 이전" };
+      var SHARE_CARE = { home: "가정보육", daycare: "어린이집" };
+      var SHARE_TITLE = "2027 출생아 지원금 계산기 | 콩닥체크";
+
+      /* URL 파라미터(period·order·region·care·multi) ↔ 내부 state 매핑 */
+      var PARAM_TO_STATE = {
+        period: { key: "birth", map: { "2027h1": "h1", "2027h2": "h2", "2026": "old" } },
+        order: { key: "rank", map: { "1": "first", "2": "second", "3": "third" } },
+        region: { key: "region", map: { general: "general", preferred: "pref" } },
+        care: { key: "care", map: { home: "home", daycare: "daycare" } },
+        multi: { key: "fetus", map: { single: "single", multi: "multi" } }
+      };
+      var STATE_TO_PARAM = {
+        period: { h1: "2027h1", h2: "2027h2", old: "2026" },
+        order: { first: "1", second: "2", third: "3" },
+        region: { general: "general", pref: "preferred" },
+        care: { home: "home", daycare: "daycare" },
+        multi: { single: "single", multi: "multi" }
+      };
+      var PARAM_ORDER = ["period", "order", "region", "care", "multi"];
+
+      function readStateFromUrl() {
+        var params;
+        try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
+        PARAM_ORDER.forEach(function (name) {
+          var raw = params.get(name);
+          if (raw === null) return;
+          var def = PARAM_TO_STATE[name];
+          if (Object.prototype.hasOwnProperty.call(def.map, raw)) state[def.key] = def.map[raw];
+        });
+      }
+
+      function conditionQuery(includeDefaults) {
+        var parts = [];
+        PARAM_ORDER.forEach(function (name) {
+          var key = PARAM_TO_STATE[name].key;
+          var val = state[key];
+          if (!includeDefaults && val === DEFAULTS[key]) return;
+          parts.push(name + "=" + encodeURIComponent(STATE_TO_PARAM[name][val]));
+        });
+        return parts.join("&");
+      }
+
+      /* 공유 링크: 현재 조건 5개를 모두 담은 계산기 링크 (family·notrack·UTM 등 다른 값은 넣지 않음) */
+      function shareUrl() {
+        return window.location.origin + window.location.pathname + "?" + conditionQuery(true);
+      }
+
+      /* 선택 변경 시 주소만 교체(히스토리 쌓지 않음). 기본값은 생략 */
+      function syncUrl() {
+        if (!window.history || !history.replaceState) return;
+        var qs = conditionQuery(false);
+        try {
+          history.replaceState(history.state, "", window.location.pathname + (qs ? "?" + qs : ""));
+        } catch (e) {}
+      }
+
+      function conditionText() {
+        var s = state;
+        var parts = [SHARE_BIRTH[s.birth], LABELS.rank[s.rank]];
+        if (s.birth !== "old") parts.push(LABELS.region[s.region]);
+        parts.push(SHARE_CARE[s.care]);
+        if (s.fetus === "multi") parts.push("다태아");
+        return parts.join("·");
+      }
+
+      function shareText(total) {
+        return "우리 아이 조건(" + conditionText() + ")으로 계산하면 0~24개월 약 " + man(total) + "이래요. 조건 바꿔서 계산해보기";
+      }
 
       function man(amount) {
         var rounded = Math.round(amount * 10) / 10;
@@ -577,6 +708,20 @@
           LABELS.birth[s.birth] + " · " + LABELS.rank[s.rank] + " · " + LABELS.region[s.region] + " · " +
           LABELS.care[s.care] + " · " + LABELS.fetus[s.fetus] + " 기준";
 
+        document.getElementById("resultFetusNote").hidden = s.fetus !== "multi";
+        document.getElementById("stickyTotal").textContent = man(r.total);
+
+        /* 2026년 이전 모드에서는 지역 구분이 결과에 반영되지 않으므로 버튼 비활성화 */
+        var isOld = s.birth === "old";
+        var regionRow = document.querySelector('.opt-row[data-group="region"]');
+        if (regionRow) {
+          Array.prototype.forEach.call(regionRow.querySelectorAll(".opt-btn"), function (b) {
+            b.disabled = isOld;
+          });
+        }
+        var regionHint = document.getElementById("regionHint");
+        if (regionHint) regionHint.hidden = !isOld;
+
         var noteEl = document.getElementById("resultNote");
         if (r.noteBody) {
           noteEl.hidden = false;
@@ -609,6 +754,119 @@
           body.appendChild(tr);
         });
         document.getElementById("breakdownTotal").textContent = man(r.total);
+        updateSticky();
+      }
+
+      function syncButtons() {
+        Array.prototype.forEach.call(document.querySelectorAll(".opt-row[data-group]"), function (row) {
+          var key = row.getAttribute("data-group");
+          Array.prototype.forEach.call(row.querySelectorAll(".opt-btn"), function (b) {
+            var on = b.getAttribute("data-value") === state[key];
+            b.classList.toggle("is-active", on);
+            b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        });
+      }
+
+      /* ---- 공유 ---- */
+      var statusTimer = null;
+      function showStatus(msg, ms) {
+        var el = document.getElementById("shareStatus");
+        el.textContent = msg;
+        if (statusTimer) clearTimeout(statusTimer);
+        statusTimer = setTimeout(function () { el.textContent = ""; statusTimer = null; }, ms || 2000);
+      }
+
+      function trackShare(method) {
+        if (window["ga-disable-G-THHZSNQVGW"] === true) return;
+        if (typeof window.gtag !== "function") return;
+        window.gtag("event", "calculator_share", { method: method });
+      }
+
+      function legacyCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function copyLink() {
+        var url = shareUrl();
+        function done(ok) {
+          if (ok) {
+            showStatus("링크가 복사됐어요", 2000);
+            trackShare("copy_link");
+          } else {
+            showStatus("링크를 복사하지 못했어요. 주소창의 링크를 복사해 주세요", 3000);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
+        } else {
+          done(legacyCopy(url));
+        }
+      }
+
+      document.getElementById("copyBtn").addEventListener("click", copyLink);
+      document.getElementById("shareBtn").addEventListener("click", function () {
+        var payload = { title: SHARE_TITLE, text: shareText(calc().total), url: shareUrl() };
+        if (typeof navigator.share === "function") {
+          var result;
+          try { result = navigator.share(payload); } catch (e) { copyLink(); return; }
+          if (result && typeof result.then === "function") {
+            result.then(function () {
+              trackShare("web_share");
+            }, function (err) {
+              if (err && err.name === "AbortError") return;
+              copyLink();
+            });
+          } else {
+            trackShare("web_share");
+          }
+        } else {
+          copyLink();
+        }
+      });
+
+      /* ---- 모바일 고정 결과 바 ---- */
+      var resultEl = document.getElementById("result");
+      var stickyEl = document.getElementById("calcSticky");
+      function updateSticky() {
+        if (!stickyEl || !resultEl) return;
+        var isMobile = window.innerWidth <= 720;
+        var rect = resultEl.getBoundingClientRect();
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var inView = rect.top < vh - 8 && rect.bottom > 0;
+        var show = isMobile && !inView && rect.top > 0;
+        if (stickyEl.hidden !== !show) stickyEl.hidden = !show;
+      }
+
+      document.getElementById("stickyGo").addEventListener("click", function () {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        try {
+          resultEl.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+        } catch (e) {
+          resultEl.scrollIntoView();
+        }
+      });
+
+      var stickyRaf = null;
+      function queueSticky() {
+        if (stickyRaf !== null) return;
+        stickyRaf = window.requestAnimationFrame(function () { stickyRaf = null; updateSticky(); });
+      }
+      window.addEventListener("scroll", queueSticky, { passive: true });
+      window.addEventListener("resize", queueSticky);
+      if (typeof IntersectionObserver === "function") {
+        new IntersectionObserver(queueSticky, { rootMargin: "0px 0px -8px 0px", threshold: 0 }).observe(resultEl);
       }
 
       var groups = document.querySelectorAll(".opt-row[data-group]");
@@ -616,17 +874,20 @@
         var key = row.getAttribute("data-group");
         row.addEventListener("click", function (e) {
           var btn = e.target.closest ? e.target.closest(".opt-btn") : null;
-          if (!btn || !row.contains(btn)) return;
+          if (!btn || !row.contains(btn) || btn.disabled) return;
           state[key] = btn.getAttribute("data-value");
           Array.prototype.forEach.call(row.querySelectorAll(".opt-btn"), function (b) {
             var on = b === btn;
             b.classList.toggle("is-active", on);
             b.setAttribute("aria-pressed", on ? "true" : "false");
           });
+          syncUrl();
           render();
         });
       });
 
+      readStateFromUrl();
+      syncButtons();
       render();
     })();
   </script>
